@@ -25,9 +25,12 @@ kbd{display:inline-grid;place-items:center;min-width:25px;height:25px;padding:0 
 .feedback{border-radius:18px;padding:17px;line-height:1.78;margin-top:16px}.feedback.ok{background:var(--greenbg);color:color-mix(in srgb,var(--green) 72%,var(--text))}.feedback.no{background:var(--redbg);color:color-mix(in srgb,var(--red) 72%,var(--text))}.feedback h3{margin:0 0 6px}.keyboard-hint{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:16px}.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}.nav .right{display:flex;gap:10px;flex-wrap:wrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;margin-top:16px}.grid button{min-height:46px;border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:13px;padding:10px 4px;font-weight:850}.grid button.current{outline:3px solid rgba(59,130,246,.35);border-color:var(--blue)}.grid button.done{background:var(--pill)}.grid button.bad{background:var(--redbg);color:var(--red)}
 .searchbar{display:grid;grid-template-columns:1fr 190px;gap:10px;margin:16px 0}.searchbar input,.searchbar select{width:100%;min-height:50px;border:1px solid var(--line);border-radius:15px;padding:13px;background:var(--card2);color:var(--text)}details{border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;background:var(--card2)}summary{cursor:pointer;font-weight:850;line-height:1.65}details p,details li{line-height:1.75}.answer{color:var(--green);font-weight:950}.muted{color:var(--muted)}.result{text-align:center}.score{font-size:68px;font-weight:950;margin:8px}.wronglist{text-align:left;line-height:1.8}
+.accountbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:16px 18px;margin-top:16px}.accountbar strong{display:block;font-size:17px}.accountbar span{color:var(--muted);font-size:14px}.account-actions{display:flex;gap:9px;flex-wrap:wrap}
+.auth-card{max-width:560px;margin:18px auto}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--soft);padding:6px;border-radius:999px;margin:16px 0}.auth-tabs button{border:0;border-radius:999px;padding:11px;background:transparent;color:var(--muted);font-weight:850}.auth-tabs button.active{background:var(--card);color:var(--text);box-shadow:0 4px 14px rgba(15,23,42,.1)}.field{display:grid;gap:7px;margin:13px 0}.field label{font-weight:800}.field input{width:100%;min-height:52px;border:1px solid var(--line);border-radius:15px;padding:13px 15px;background:var(--card2);color:var(--text)}.auth-message{border-radius:15px;padding:13px 15px;line-height:1.65;margin:14px 0;background:var(--pill);color:var(--pilltext)}.auth-message.error{background:var(--redbg);color:var(--red)}.auth-links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}.linkbtn{border:0;background:none;color:var(--blue);font-weight:800;padding:8px}
+.analysis-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.analysis-grid .stat{box-shadow:none}.topic-row{display:grid;grid-template-columns:minmax(120px,1fr) 2fr 64px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.topic-row:last-child{border-bottom:0}.meter{height:10px;border-radius:999px;background:var(--soft);overflow:hidden}.meter i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--blue))}.weak-item{display:flex;justify-content:space-between;gap:14px;align-items:center;border:1px solid var(--line);background:var(--card2);border-radius:17px;padding:15px;margin:10px 0}.weak-item p{margin:5px 0 0;color:var(--muted);line-height:1.6}.badge{display:inline-flex;padding:4px 9px;border-radius:999px;background:var(--amberbg);color:var(--amber);font-size:12px;font-weight:850}.analysis-section{margin-top:24px}.analysis-section h3{margin:0 0 8px;font-size:20px}.plan{background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 12%,var(--card)),color-mix(in srgb,var(--violet) 12%,var(--card)));border:1px solid var(--line);border-radius:19px;padding:18px;line-height:1.75}
 footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:26px;font-size:14px}
 @media(max-width:720px){
- .wrap{padding:12px 12px calc(28px + env(safe-area-inset-bottom))}.hero{padding:28px 20px;border-radius:26px}.hero h1{padding-right:72px}.theme-btn{top:14px;right:14px;padding:8px 10px;font-size:13px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:15px}.modes{grid-template-columns:1fr;gap:10px}.mode{display:grid;grid-template-columns:50px 1fr;column-gap:14px;align-items:center;padding:17px}.mode .icon{grid-row:1/3}.mode h2{margin:0 0 3px}.mode p{font-size:14px}.mode kbd{display:none}.actions .btn{flex:1 1 100%}.card{padding:19px 16px;border-radius:24px}.searchbar{grid-template-columns:1fr}.qtitle{font-size:21px}.option{min-height:64px;padding:14px;border-radius:17px}.keyboard-hint{display:none}.nav{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:5;align-items:stretch;padding:9px;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:0 14px 35px rgba(15,23,42,.18);backdrop-filter:blur(14px)}.nav>.btn{display:none}.nav .right{display:grid;grid-template-columns:1fr 1fr 1.35fr;width:100%;gap:8px}.nav .btn{min-height:52px;padding:10px 8px}.grid{grid-template-columns:repeat(5,1fr)}.score{font-size:56px}
+ .wrap{padding:12px 12px calc(28px + env(safe-area-inset-bottom))}.hero{padding:28px 20px;border-radius:26px}.hero h1{padding-right:72px}.theme-btn{top:14px;right:14px;padding:8px 10px;font-size:13px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:15px}.modes{grid-template-columns:1fr;gap:10px}.mode{display:grid;grid-template-columns:50px 1fr;column-gap:14px;align-items:center;padding:17px}.mode .icon{grid-row:1/3}.mode h2{margin:0 0 3px}.mode p{font-size:14px}.mode kbd{display:none}.actions .btn{flex:1 1 100%}.card{padding:19px 16px;border-radius:24px}.searchbar{grid-template-columns:1fr}.qtitle{font-size:21px}.option{min-height:64px;padding:14px;border-radius:17px}.keyboard-hint{display:none}.nav{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:5;align-items:stretch;padding:9px;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:0 14px 35px rgba(15,23,42,.18);backdrop-filter:blur(14px)}.nav>.btn{display:none}.nav .right{display:grid;grid-template-columns:1fr 1fr 1.35fr;width:100%;gap:8px}.nav .btn{min-height:52px;padding:10px 8px}.grid{grid-template-columns:repeat(5,1fr)}.score{font-size:56px}.accountbar{align-items:stretch}.account-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.account-actions .btn{width:100%}.analysis-grid{grid-template-columns:repeat(2,1fr)}.topic-row{grid-template-columns:1fr 54px}.topic-row .meter{grid-column:1/3;order:3}.weak-item{align-items:flex-start;flex-direction:column}.weak-item .btn{width:100%}
 }
 @media(max-width:380px){.hero h1{font-size:32px}.stats{grid-template-columns:repeat(2,1fr)}.stat b{font-size:25px}.nav .right{grid-template-columns:.9fr .8fr 1.3fr}.nav .btn{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
@@ -40,8 +43,16 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:26px;font
       <button class="theme-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="切換深色或淺色模式">深色模式</button>
       <div class="eyebrow">ITS DATABASE</div>
       <h1>資料庫證照練習</h1>
-      <p>69 題完整題庫，附答案解析。考試日期：2026 年 12 月 28 日（星期一）<span id="countdown"></span>。進度與錯題會保存在這台裝置的瀏覽器裡。</p>
-      <div class="hero-tags"><span>手機 / 電腦都能練</span><span>選項隨機排列</span><span>方向鍵快速作答</span><span>錯題自動整理</span></div>
+      <p>69 題完整題庫，附答案解析。考試日期：2026 年 12 月 28 日（星期一）<span id="countdown"></span>。登入後進度與錯題會同步到雲端，手機和電腦都能接著練。</p>
+      <div class="hero-tags"><span>手機 / 電腦都能練</span><span>選項隨機排列</span><span>方向鍵快速作答</span><span>錯題自動整理</span><span>雲端同步</span><span>弱點分析</span></div>
+    </div>
+    <div class="accountbar">
+      <div><strong id="accountTitle">訪客模式</strong><span id="accountHint">登入後可同步手機與電腦紀錄，並查看個人弱點分析。</span></div>
+      <div class="account-actions">
+        <button class="btn" id="authBtn" onclick="showAuth('login')">登入 / 註冊</button>
+        <button class="btn secondary" onclick="showAnalysis()">我的分析</button>
+        <button class="btn secondary hidden" id="logoutBtn" onclick="signOut()">登出</button>
+      </div>
     </div>
     <div class="stats">
       <div class="stat"><b>69</b><span>總題數</span></div>
@@ -83,6 +94,25 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:26px;font
 
   <section id="result" class="card result hidden"></section>
 
+  <section id="auth" class="card auth-card hidden">
+    <div class="topline"><div><span class="pill">雲端帳號</span><h2 style="margin:10px 0 0">登入後同步練習紀錄</h2></div><button class="btn secondary" onclick="goHome()">回首頁</button></div>
+    <div class="auth-tabs"><button id="loginTab" class="active" onclick="setAuthMode('login')">登入</button><button id="registerTab" onclick="setAuthMode('register')">註冊</button></div>
+    <div id="authMessage" class="auth-message hidden" aria-live="polite"></div>
+    <form id="authForm" onsubmit="submitAuth(event)">
+      <div class="field hidden" id="nameField"><label for="authName">顯示名稱</label><input id="authName" autocomplete="name" placeholder="例如：竣彥"></div>
+      <div class="field" id="emailField"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      <div class="field"><label for="authPassword">密碼</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="至少 6 個字元"></div>
+      <button class="btn" id="authSubmit" type="submit" style="width:100%">登入</button>
+    </form>
+    <div class="auth-links"><button class="linkbtn" onclick="resetPassword()">忘記密碼</button><button class="linkbtn" onclick="goHome()">先用訪客模式練習</button></div>
+    <p class="muted" style="line-height:1.7">註冊後可能需要到 Email 點確認連結。密碼由雲端帳號服務保管，不會存在這個 GitHub 網頁裡。</p>
+  </section>
+
+  <section id="analysis" class="card hidden">
+    <div class="topline"><div><span class="pill">個人學習分析</span><h2 style="margin:10px 0 0">你最需要加強的地方</h2></div><button class="btn secondary" onclick="goHome()">回首頁</button></div>
+    <div id="analysisContent"></div>
+  </section>
+
   <section id="browse" class="card hidden">
     <div class="topline"><h2 style="margin:0">全部題目／解析</h2><button class="btn secondary" onclick="goHome()">回首頁</button></div>
     <div class="searchbar"><input id="searchInput" placeholder="搜尋題號、關鍵字或 SQL，例如 JOIN、33" oninput="renderBrowse()"><select id="topicSelect" onchange="renderBrowse()"><option value="">全部主題</option></select></div>
@@ -90,20 +120,34 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:26px;font
   </section>
   <footer>先順序練一輪，再專練錯題，最後用隨機模式驗收。</footer>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const QUESTIONS=[{"id":1,"question":"您有兩個資料表，分別名為 SalesPerson 與 Sales。您需要確保 Sales 資料表中的每筆記錄都在 SalesPerson 資料表中保存有效的相關聯銷售人員記錄，請問您應該將哪一個資料庫物件新增至 Sales 資料表？","options":["叢集索引","外部索引鍵","主索引鍵","非叢集索引"],"answer":["B"],"explanation":"在 Sales 加入指向 SalesPerson 主索引鍵的外部索引鍵，可強制參照完整性，確保每筆銷售記錄都對應到存在的銷售人員。主索引鍵只保證本表每列唯一，叢集／非叢集索引主要影響查詢效能。","topic":"外部索引鍵與參照完整性","multiple":false},{"id":2,"question":"您建立了 Chapter、Language 與 ChapterLanguage 三個資料表，ChapterLanguage 用來建立 Chapter 與 Language 資料表之間的多對多關係。請問 ChapterLanguage 資料表應該放哪兩個資料行？（請選擇 2 個答案）","options":["ChapterId","City","Region","Country","LanguageId","LanguageName"],"answer":["A","E"],"explanation":"多對多關係要用中介資料表保存兩邊的主鍵參照，所以放 ChapterId 與 LanguageId，兩者通常合起來做複合主鍵。City、Region、Country、LanguageName 是描述屬性，不是用來連結兩表的外鍵。","topic":"多對多關係","multiple":true},{"id":3,"question":"您正在設定關聯式資料庫中某個資料表的結構。對於下列每一項敘述，若正確請選○、錯誤請選×：①資料表中欄位的初始值都必須是唯一的。②資料表中的每個資料列都必須是唯一的。③資料表中的每個資料行名稱都必須是唯一的。請問正確順序為何？","options":["○、○、○","○、×、○","×、○、○","○、○、×"],"answer":["C"],"explanation":"初始值（預設值）可以重複，不必唯一，所以①錯；關聯式資料表每列應可被唯一識別、每個資料行名稱也不能重複，所以②③正確。不要把「欄位名稱唯一」誤以為「欄位值或初始值都唯一」。","topic":"資料表結構","multiple":false},{"id":4,"question":"您的資料庫有一個 Department 資料表及一個 Employee 資料表，您需要確保一位員工只能被指派到一個現有的部門。請問您應該對 Employee 資料表使用什麼？","options":["資料類型","外部索引鍵","索引","主索引鍵","唯一條件約束"],"answer":["B"],"explanation":"在 Employee 放指向 Department 主鍵的外部索引鍵，就能確保部門編號一定存在於 Department。主索引鍵與唯一條件約束管的是本表唯一性，索引只加速查詢，都不能保證部門存在。","topic":"外部索引鍵與參照完整性","multiple":false},{"id":5,"question":"您有一個名為 Customer 的資料表，您需要建立一個名為 District 的新資料行。請問您應該使用哪一個陳述式？","options":["ALTER TABLE Customer ADD (INTEGER District)","ALTER TABLE Customer ADD (District INTEGER)","MODIFY TABLE Customer ADD (INTEGER District)","ALTER TABLE Customer MODIFY (District INTEGER)"],"answer":["B"],"explanation":"新增欄位用 ALTER TABLE ... ADD，欄位定義順序是「欄位名稱 資料類型」，即 District INTEGER。MODIFY 不是新增欄位的標準寫法，INTEGER District 順序也顛倒了。","topic":"ALTER TABLE","multiple":false},{"id":6,"question":"您有一個名為 Product 的資料表，您建立了一個檢視表，其中包含 Product 資料中屬於 Furniture 類別的所有產品。您針對 Product 資料表執行一個陳述式來刪除屬於 Furniture 類別的所有產品。在您執行該陳述式之後，檢視表的結果集將：","options":["被封存","被刪除","清空","保持不變"],"answer":["C"],"explanation":"檢視表不是獨立複本，而是即時查詢基礎資料表的結果；Furniture 產品被刪後，查詢不到任何列，結果集就清空。檢視表本身不會因此被刪除，也不會保留舊資料不變。","topic":"檢視表","multiple":false},{"id":7,"question":"函數與預存程序之間的其中一項主要差異為何？函數：","options":["必須有傳回值","無法接受參數","無法包含交易","必須由觸發程序呼叫"],"answer":["A"],"explanation":"函數的定義就是要傳回一個值（或資料表），可在查詢運算式中使用；預存程序則不一定要有傳回值。函數可以接受參數，也不是必須由觸發程序呼叫。","topic":"函數與預存程序","multiple":false},{"id":8,"question":"您有一個名為 Employee 的資料表，其中包含 EmployeeID、EmployeeName。請問您應該使用哪一個陳述式來傳回資料表中的資料列數目？","options":["SELECT COUNT(rows) FROM Employee","SELECT COUNT(*) FROM Employee","SELECT * FROM Employee","SELECT SUM(*) FROM Employee"],"answer":["B"],"explanation":"COUNT(*) 會計算資料表中的列數。SELECT * 是把所有列與欄位都撈出來，SUM 是加總數值，COUNT(rows) 不是正確寫法。","topic":"彙總函數 COUNT","multiple":false},{"id":9,"question":"您刪除了 Order 資料表中的資料列，OrderItem 資料表中的對應資料列也被自動刪除了。這是下列哪一種程序的範例？","options":["串聯刪除 (Cascade Delete)","骨牌法刪除 (Domino Delete)","函數法刪除 (Functional Delete)","繼承法刪除 (Inherited Delete)","瀑布法刪除 (Waterfall Delete)"],"answer":["A"],"explanation":"父列刪除時，依外鍵 ON DELETE CASCADE 設定自動刪除子列，稱為串聯刪除。其他選項是干擾用語，不是資料庫的正式名稱。","topic":"串聯刪除","multiple":false},{"id":10,"question":"請問哪一個陳述式會建立複合鍵？","options":["CREATE TABLE Order (OrderID INTEGER, OrderItemID INTEGER, PRIMARY KEY (OrderID, OrderItemID))","CREATE TABLE Order (OrderID INTEGER PRIMARY KEY, Order ItemId INTEGER PRIMARY KEY)","CREATE TABLE Order (OrderID INTEGER, OrderItemID INTEGER, PRIMARY KEY)","CREATE TABLE Order (OrderID INTEGER, OrderItemID INTEGER, PRIMARY KEY OrderID, PRIMARY KEY OrderItemID)"],"answer":["A"],"explanation":"複合主鍵是把多個欄位一起寫在同一個 PRIMARY KEY (OrderID, OrderItemID) 裡，合起來才唯一。一個資料表只能有一個主鍵，不能各欄位各宣告一個 PRIMARY KEY。","topic":"複合主鍵","multiple":false},{"id":11,"question":"一位開發人員嘗試使用 ALTER TABLE Person ADD Prefix varchar(4) NOT NULL; 在資料表中新增 Prefix 資料行，程式執行之後收到錯誤訊息，最可能原因為何？","options":["應該使用 DEFAULT 關鍵字來指定預設值","varchar(4) 資料類型不適用於 Person 資料表","應該先執行 DROP CONSTRAINT 再執行 ALTER TABLE","Person 資料表未建立"],"answer":["A"],"explanation":"資料表已有資料時，新增 NOT NULL 欄位必須給 DEFAULT，讓既有列有值可填，否則會違反 NOT NULL。問題不在 varchar(4) 本身，也不需要先 DROP CONSTRAINT。","topic":"ALTER TABLE 與 NOT NULL","multiple":false},{"id":12,"question":"您在電商網站建立一公司要求您設定網站來儲存購物費用，您需要讓該公司在資料庫資料表中使用某種資料類型，以便根據收費金額執行精確的數學。請問應使用哪一種資料類型？","options":["binary","bit","decimal","varchar"],"answer":["C"],"explanation":"金額要用 decimal 這種精確小數型別，避免浮點數的捨入誤差。varchar 是文字、bit 只有 0/1、binary 是二進位資料，都不適合金額精確運算。","topic":"資料類型","multiple":false},{"id":13,"question":"您正在建立一個名為 Student 的資料表，資料物件儲存 ID、Name、Age。請問您應該使用哪一個語法來建立物件？","options":["CREATE TABLE Student( ID INT, Name VARCHAR(100), Age INT)","CREATE Student ( ID INT, Name VARCHAR(100), Age INT)","CREATE ( TABLE StudentID INT, Name VARCHAR(100), Age INT)","CREATE TABLE ( ID INT, Name VARCHAR(100), Age INT)"],"answer":["A"],"explanation":"建表語法是 CREATE TABLE 資料表名稱 (欄位定義...)，所以要有 TABLE 關鍵字與 Student 表名，順序不能少。其他選項不是少了 TABLE、少了表名，就是括號位置錯誤。","topic":"CREATE TABLE","multiple":false},{"id":14,"question":"您需要利用一個檢視表 NorthAmericaMammals_View 提供北美哺乳動物的檢視表，請依正確順序排列：A. CREATE VIEW [dbo].[NorthAmericaMammals_View]；B. INSERT VIEW [dbo].[NorthAmericaMammals_View]；C. AS JOIN a.Id, a.Name；D. AS SELECT a.Id, a.Name；E. FROM Animal a；F. JOIN Animals a。","options":["A、C、F","A、D、E","B、D、E","B、C、F"],"answer":["B"],"explanation":"建立檢視表用 CREATE VIEW 名稱 AS SELECT ... FROM ...，所以順序是 A→D→E。INSERT VIEW 與 AS JOIN 都不是建立檢視表的正確語法。","topic":"建立檢視表","multiple":false},{"id":15,"question":"對於下列每一項敘述，若正確為○、錯誤為×：①也可以使用預存程序來刪除資料。②函數必須具有傳回值。③預存程序必須具有傳回值。請問正確順序為何？","options":["○、○、○","○、×、○","×、○、○","○、○、×"],"answer":["D"],"explanation":"預存程序可以執行 DELETE 刪除資料，函數必須有傳回值，這兩項正確；預存程序可以沒有傳回值，所以③錯誤。常混淆的是把函數「必須傳回」套到預存程序上。","topic":"函數與預存程序","multiple":false},{"id":16,"question":"請問哪一個陳述式會從資料表中移除所有資料列，但不記錄個別資料列刪除動作？","options":["ALTER TABLE","DROP TABLE","TRUNCATE TABLE","CREATE TABLE"],"answer":["C"],"explanation":"TRUNCATE TABLE 會一次清空整表資料列且不逐列記錄刪除，速度快但保留表結構。DROP TABLE 連表結構一起刪掉，ALTER TABLE 是改結構。","topic":"TRUNCATE TABLE","multiple":false},{"id":17,"question":"請問關聯式資料庫會使用哪一項功能來確保輸入資料行中的資料有效？","options":["屬性","主索引鍵","條件約束","索引"],"answer":["C"],"explanation":"條件約束（constraint，如 CHECK、NOT NULL、外鍵、唯一）用來限制輸入值必須符合規則，確保資料有效。索引只影響查詢效能，主索引鍵主要保證列的唯一識別。","topic":"條件約束","multiple":false},{"id":18,"question":"您需要從資料庫中移除名為 EmployeeView 的檢視表，請問應使用哪一個陳述式？","options":["DELETE EmployeeView","DELETE VIEW EmployeeView","DROP EmployeeView","DROP VIEW EmployeeView"],"answer":["D"],"explanation":"移除檢視表這個資料庫物件要用 DROP VIEW EmployeeView。DELETE 是刪除資料列，不是刪除物件；DROP 後面也要寫明 VIEW。","topic":"刪除檢視表","multiple":false},{"id":19,"question":"建立預存程序的其中一個原因是：","options":["提升效能","將儲存空間最小化","將繞過區分大小寫需求","讓使用者能夠控制查詢邏輯"],"answer":["A"],"explanation":"預存程序在資料庫端預先編譯並快取執行計畫，可減少網路傳輸與重複解析，提升效能。它不是為了節省儲存空間，也不是繞過大小寫或讓使用者控制查詢邏輯。","topic":"預存程序","multiple":false},{"id":20,"question":"請問您應該使用哪一個陳述式來移除外部索引鍵？","options":["ALTER TABLE","DELETE TABLE","ALTER FOREIGN KEY","DELETE FOREIGN KEY"],"answer":["A"],"explanation":"外部索引鍵是資料表上的條件約束，移除它要用 ALTER TABLE ... DROP CONSTRAINT。DELETE 是刪資料列，沒有 ALTER/DELETE FOREIGN KEY 這種陳述式。","topic":"DDL／條件約束","multiple":false},{"id":21,"question":"您的公司將客戶的社會安全號碼儲存在 Customers 資料表的 SSN 資料行中，但是新的法規禁止公司儲存這些資訊。執行 ALTER TABLE Customers REMOVE SSN; 會產生錯誤。請問應如何修正以移除 SSN 資料行？","options":["ALTER TABLE Customers DROP COLUMN SSN;","ALTER TABLE Customers DELETE COLUMN;","ALTER TABLE Customers DROP SSN;","ALTER TABLE Customers DELETE SSN;"],"answer":["A"],"explanation":"移除資料行要用 ALTER TABLE ... DROP COLUMN 欄位名。DELETE 用於刪資料列，REMOVE 也不是正確關鍵字；注意 C 少了 COLUMN，依影片答案選 A。","topic":"DDL／ALTER TABLE","multiple":false},{"id":22,"question":"您需要刪除某個資料庫資料表，請問您應該使用哪一個資料定義語言 (DDL) 關鍵字？","options":["ALTER","TRUNCATE","DROP","DELETE"],"answer":["C"],"explanation":"DROP 會刪除整個資料表（含結構）。TRUNCATE 只清空資料列但保留資料表，DELETE 刪資料列，ALTER 是修改結構。","topic":"DDL","multiple":false},{"id":23,"question":"有一個資料庫資料表儲存學生缺勤資訊。StudentName 必須包含字元字串；GradeLevel 必須是整數；DaysAbsent 可以在小數點後面包含一位數字。可用資料類型：A BIT、B DECIMAL、C VARCHAR、D DATETIME、E INT、F CHAR。StudentName、GradeLevel、DaysAbsent 的資料類型為何？","options":["C、E、B","C、B、B","F、E、B","A、B、B"],"answer":["A"],"explanation":"姓名是可變長度字串用 VARCHAR (C)，年級是整數用 INT (E)，缺席天數可帶一位小數用 DECIMAL (B)，所以依序是 C、E、B。CHAR 是固定長度，不如 VARCHAR 適合姓名。","topic":"資料類型","multiple":false},{"id":24,"question":"您正在開發一個 SQL 陳述式以建立資料表，請問哪兩個 SQL 關鍵字可用於 CREATE TABLE 陳述式？（請選擇 2 個答案）","options":["ORDER BY","CONSTRAINT","PRIMARY KEY","INSERT INTO"],"answer":["B","C"],"explanation":"CREATE TABLE 裡可定義 CONSTRAINT（條件約束）與 PRIMARY KEY（主索引鍵）。ORDER BY 用於查詢排序，INSERT INTO 用於新增資料，都不屬於建表定義。","topic":"CREATE TABLE","multiple":true},{"id":25,"question":"您建立了一個名為 Games 的資料表，其中包含最近發行之電玩遊戲的評論分數。您需要建立一個檢視表來傳回按照字母順序排列的遊戲名稱清單，Name 代表遊戲名稱。請問應使用哪一個陳述式？","options":["CREATE VIEW MyGames AS SELECT Name FROM Games","CREATE VIEW MyGames AS SELECT * FROM Games","CREATE VIEW MyGames AS SELECT Name FROM Games ORDER BY Name","CREATE VIEW MyGames SELECT * from Games WHERE Name BETWEEN 'A' AND 'Z'"],"answer":["C"],"explanation":"只要遊戲名稱清單就 SELECT Name，並用 ORDER BY Name 按字母排序。A 少了排序，B 傳回所有欄位，D 少了 AS 且 BETWEEN 不是排序。","topic":"檢視表／排序","multiple":false},{"id":26,"question":"您撰寫了一系列執行元件複雜活動的 SQL 陳述式，這些陳述式會透過應用程式傳送給資料庫。您希望能夠在需要時隨時呼叫程式碼，請問應使用哪一個資料庫物件來儲存程式碼？","options":["預存程序","函數","檢視表","觸發程序"],"answer":["A"],"explanation":"一組可隨時呼叫執行的 SQL 程式碼應存成預存程序。檢視表存的是查詢結果的定義，觸發程序是事件發生時自動執行，函數則必須傳回值。","topic":"預存程序","multiple":false},{"id":27,"question":"您有兩個資料表，每個資料表都有三個資料列。您建立了一個使用交叉聯結的 SQL 查詢，請問查詢下的 WHERE 子句篩選前，結果集會包含多少個資料列？","options":["0","3","6","9"],"answer":["D"],"explanation":"交叉聯結（CROSS JOIN）是笛卡兒乘積，每一列都與另一表的每一列配對，3 × 3 = 9 列。不要誤算成相加的 6 列。","topic":"聯結","multiple":false},{"id":28,"question":"SELECT EmployeeID, FirstName, DepartmentName FROM Employee, Department 的操作業稱為：","options":["笛卡兒乘積","等聯結","交集","外部聯結"],"answer":["A"],"explanation":"FROM 後列出兩個資料表又沒有聯結條件，會產生笛卡兒乘積（交叉聯結）。等聯結需要相等條件，外部聯結需要 LEFT/RIGHT JOIN。","topic":"聯結","multiple":false},{"id":29,"question":"請問哪一個查詢會傳回除了加州 (CA) 以外，其他所有州在 2017 年 1 月之後提交之訂單的結果集？","options":["SELECT * FROM orders WHERE order_date > '2017-01-01' AND ship_state LIKE 'CA'","SELECT * FROM orders WHERE order_date > '2017-01-01' AND ship_state <> 'CA'","SELECT * FROM orders WHERE order_date > '2017-01-01' OR ship_state <> 'CA'","SELECT * FROM orders WHERE order_date > '2017-01-01' OR ship_state LIKE 'CA'"],"answer":["B"],"explanation":"兩個條件都要成立，所以用 AND；排除加州用 <> 'CA'。用 OR 會把不符合日期或州別的訂單也撈進來，LIKE 'CA' 則是只找加州，方向相反。","topic":"WHERE 條件","multiple":false},{"id":30,"question":"您需要針對 students 資料表中的資料建立一份報表：顯示在 2020 年 6 月 1 日當天或之後註冊的所有學生、顯示在 2020 年畢業的所有學生、按照註冊日期降冪排序。哪一個查詢正確？","options":["SELECT * FROM students WHERE enrollment_date >= '2020-06-01' OR academic_status='Graduated' OR graduation_date >= '2020-01-01' ORDER BY enrollment_date DESC","SELECT * FROM students WHERE enrollment_date >= '2020-06-01' AND academic_status='Graduated' AND graduation_date >= '2020-01-01' ORDER BY enrollment_date ASC","SELECT * FROM students WHERE enrollment_date >= '2020-06-01' OR academic_status='Graduated' AND graduation_date >= '2020-01-01' ORDER BY enrollment_date DESC","SELECT * FROM students WHERE enrollment_date >= '2020-06-01' AND academic_status='Graduated' OR graduation_date >= '2020-01-01' ORDER BY enrollment_date"],"answer":["C"],"explanation":"「2020/6/1 後註冊」或「2020 年畢業」是兩組條件，畢業組內 status 與日期要同時成立（AND 優先於 OR），最後 ORDER BY ... DESC 降冪。B 全用 AND 又是 ASC，A 把畢業條件拆成 OR 會撈到非 2020 年畢業者。","topic":"WHERE／ORDER BY","multiple":false},{"id":31,"question":"請問哪一個 SQL 陳述式會傳回 Country 代表國家地區，而 orders 代表訂單數目，且每個國家的訂單數小於或等於 50？","options":["SELECT COUNT(order ID), Country FROM Orders GROUP BY Country HAVING COUNT(orderID) <= 50;","SELECT Country, orderID FROM Orders WHERE COUNT(orderID) <= 50; GROUP BY Country;","SELECT COUNT(orderID), Country FROM Orders HAVING COUNT(orderID) <= 50; GROUP BY Country","SELECT Country, order ID FROM Orders GROUP BY Country WHERE COUNT(orderID) <= 50;"],"answer":["A"],"explanation":"先 GROUP BY Country 分組，再用 HAVING 篩選彙總後的 COUNT <= 50。WHERE 不能用在彙總函數上，HAVING 也必須寫在 GROUP BY 之後。","topic":"GROUP BY／HAVING","multiple":false},{"id":32,"question":"Playerstat 資料表包含 PlayerID、TeamID、GameDate、Points。您需要計算 TeamID 為 1 的隊伍中所有隊員的總分數。請依序填入片段：SELECT PlayerID, ____ FROM Playerstat ____ TeamID = 1 ____ ____。片段：A PlayerID、B COUNT、C GROUP BY、D TeamID、E WHERE、F SUM(Points)、G HAVING。","options":["A、F、D、B","D、C、E、F","F、E、C、A","B、E、F、D"],"answer":["C"],"explanation":"總分數要用 SUM(Points) (F)，以 WHERE (E) 篩選 TeamID 為 1，再 GROUP BY (C) PlayerID (A) 分組加總。COUNT 是計數、HAVING 是篩選彙總結果，本題都不需要。","topic":"彙總函數／GROUP BY","multiple":false},{"id":33,"question":"students 資料表的資料列會被 courses 資料表中的主索引鍵 courseID 配對。若要傳回學生姓名與課程名稱，哪一個 JOIN 查詢正確？","options":["SELECT students.name, courses.Name FROM students INNER JOIN ON courses WHERE student.courseID = courses.courseID","SELECT students.name, courses.name FROM students INNER JOIN courses ON students.courseID = courses.courseID","SELECT students.name, courses.name FROM students INNER JOIN ON students.courseID = courses.courseID","SELECT students.name, courses.name FROM students INNER JOIN courses WHERE students.courseID = courses.courseID"],"answer":["B"],"explanation":"標準 INNER JOIN 寫法是先寫要聯結的資料表 courses，再用 ON 寫配對條件，所以選 B。A、C 把 ON 與資料表順序寫反；D 是舊式隱含聯結寫法，不是本題要的 INNER JOIN ... ON 形式。","topic":"JOIN","multiple":false},{"id":34,"question":"有一個預存程序包含 SELECT 'Greetings ' + Prefix + ', ' + FirstName FROM Person; 此程序會傳回所有 null 值。若要確認 Person 資料表包含資料，最適合的原因為何？","options":["Prefix 或 FirstName 資料行具有 null 值","您必須在查詢中指定 NULLIF 關鍵字","加號 (+) 運算子無法用來附加字元字串","應該在 SELECT 陳述式中指定 JOIN 關鍵字"],"answer":["A"],"explanation":"字串串接時只要任一欄位是 NULL，整個串接結果就會變成 NULL。加號在 SQL Server 可以串接字串，問題不在運算子或 JOIN。","topic":"NULL 處理","multiple":false},{"id":35,"question":"請問哪一個關鍵字會結合兩個查詢的結果，並且僅傳回兩個結果集都有出現的資料列？","options":["UNION","INTERSECT","ALL","JOIN"],"answer":["B"],"explanation":"INTERSECT 取兩查詢結果的交集，只留共同出現的資料列。UNION 是合併兩邊全部結果，JOIN 是依條件配對不同資料表的欄位。","topic":"集合運算","multiple":false},{"id":36,"question":"Cars 資料表有以下資料列（車型、顏色、產地）：Sedan Red Japan、Truck Red USA、Minivan Silver Japan、Hatchback Red Japan、Compact Black Japan、SUV Silver Germany、Convertible Black USA、Hybrid Black Germany。執行 SELECT * FROM Cars c WHERE c.Origin <> 'USA' AND c.Color <> 'Black'，結果集有幾個資料列？","options":["4","5","6","7"],"answer":["A"],"explanation":"AND 要求同時滿足產地不是 USA 且顏色不是 Black，符合的是 Sedan、Minivan、Hatchback、SUV 共 4 列。注意 <> 是「不等於」，不是大於或小於。","topic":"WHERE 與 AND","multiple":false},{"id":37,"question":"您需要將兩個查詢的結果結合成單一結果，而且包含這兩個查詢中的所有資料列，請問應使用哪一個 SQL 陳述式（關鍵字）？","options":["EXCEPT","JOIN","TRUNCATE","UNION"],"answer":["D"],"explanation":"UNION 把兩個查詢結果上下合併成一個結果集；JOIN 是依關聯欄位左右合併資料表，EXCEPT 則是取差集。","topic":"集合運算 UNION","multiple":false},{"id":38,"question":"您有一個儲存客戶和購買資訊的 customer 資料表，以及一個儲存已提交訂單相關資訊的 order 資料表，兩表都包含 CustomerID。您使用一個查詢從 Customer 資料表傳回相關資料，並執行一個選取下列資料的查詢：所有客戶及其訂單；沒有任何訂單的客戶。請問這些結果代表哪一種聯結？","options":["完全聯結","內部聯結","完全外部聯結","部分聯結"],"answer":["C"],"explanation":"本題題庫答案是 C（完全外部聯結），考試遇到相同選項先照題庫選 C。概念上要特別記：只保留所有客戶及其訂單、包含沒訂單客戶，通常是 LEFT OUTER JOIN；完全外部聯結則同時保留兩邊未配對的列。","topic":"JOIN 類型","multiple":false},{"id":39,"question":"Customer 資料表包含 CustomerID、Firstname、DateJoined，CustomerID 是主要索引鍵。執行 SELECT CustomerID, FirstName, DateJoined FROM Customer，結果集會以哪一種方式排序？","options":["按照無法預測的順序","按照 FirstName 的字母序","按照 DateJoined 的時間序","按照插入資料列的順序"],"answer":["A"],"explanation":"沒有 ORDER BY 時，SQL 不保證回傳順序，即使有主要索引鍵也一樣。要固定排序必須明確寫 ORDER BY。","topic":"ORDER BY 與排序","multiple":false},{"id":40,"question":"您正在撰寫 SELECT 陳述式找出名稱包含特定字元的所有產品，WHERE 子句中應使用哪一個關鍵字？","options":["LIKE","FETCH","BETWEEN","IN"],"answer":["A"],"explanation":"LIKE 配合 %、_ 等萬用字元做字串樣式比對，適合找「包含特定字元」。BETWEEN 是範圍、IN 是清單比對，都不是樣式比對。","topic":"LIKE","multiple":false},{"id":41,"question":"請問哪一個查詢會正確傳回 ship_state 不含德州 (TX) 和亞利桑那州 (AZ) 的所有訂單？","options":["SELECT * FROM Orders WHERE NOT ship_state = 'TY' OR NOT ship_state = 'AZ';","SELECT * FROM Orders WHERE NOT ship_state = 'TX' AND NOT ship_state = 'AZ'","SELECT * FROM Orders WHERE ship_state NOT = 'TX' OR ship_state NOT = 'AZ';","SELECT * FROM Orders WHERE ship_state NOT = 'TX' AND ship_state NOT = 'AZ';"],"answer":["B"],"explanation":"要同時排除 TX 與 AZ，兩個 NOT 條件要用 AND 連接；用 OR 會讓 TX 或 AZ 的列仍因另一條件成立而被選出。","topic":"NOT 與 AND/OR","multiple":false},{"id":42,"question":"您有一個名為 Student 的資料表，其中包含 100 個資料列，部分資料列 Firstname 資料行具有 NULL 值。您執行 DELETE FROM Student，請問結果為何？","options":["您會收到錯誤訊息","系統將刪除資料表中的所有資料列","系統將刪除所有資料列和資料表定義","系統將刪除 Firstname 資料行含有 NULL 值的所有資料列"],"answer":["B"],"explanation":"DELETE 沒有 WHERE 時會刪除表中全部資料列，但保留資料表定義；刪除表定義是 DROP TABLE。NULL 值在此不影響刪除範圍。","topic":"DELETE","multiple":false},{"id":43,"question":"您的資料庫包含一個名為 Customer 的資料表，您需要從 Customer 資料表中刪除 CustomerID 為 12345 的記錄，請問應使用哪一個陳述式？","options":["DELETE FROM Customer WHERE CustomerID = 12345","DELETE Customer ID FROM Customer WHERE CustomerID = 12345","UPDATE Customer DELETE WHERE CustomerID = 12345","UPDATE Customer ID FROM Customer DELETE WHERE CustomerID = 12345"],"answer":["A"],"explanation":"刪除資料列的語法是 DELETE FROM 資料表 WHERE 條件；DELETE 後面不列欄位名，也不用 UPDATE。","topic":"DELETE 語法","multiple":false},{"id":44,"question":"Product 資料表有 ProductID 主要索引鍵、CategoryID 外部索引鍵。執行 INSERT INTO Product VALUES (3296, 'Table', 4444) 時，若 Category 4444 不存在，請問結果為何？","options":["語法錯誤","Product 資料表中的新資料列","外部索引鍵條件約束違規","主要索引鍵條件約束違規","Category 資料表中的新資料列"],"answer":["C"],"explanation":"CategoryID 是外部索引鍵，插入的值必須先存在於被參照的 Category 資料表；4444 不存在會違反外部索引鍵條件約束，插入失敗。","topic":"外部索引鍵","multiple":false},{"id":45,"question":"AddressInfo 資料表包含 StreetAddress varchar(255)、City varchar(255)、State varchar(2)、PostalCode varchar(15)，皆允許 Null。您需要在資料表中插入 1234 Main Street, Dallas, TX, 75201，請問可以使用哪兩個 SQL 陳述式？（請選擇 2 個答案）","options":["INSERT INTO AddressInfo VALUES ('1234 Main Street', 'Dallas', 'TX', '75201')","INSERT INTO AddressInfo ('1234 Main Street', 'Dallas', 'TX', '75201') VALUES ([StreetAddress], [City], [State], [PostalCode])","INSERT INTO AddressInfo ([StreetAddress], [City], [State], [PostalCode]) VALUES ('1234 Main Street', 'Dallas', 'TX', '75201')","UPDATE AddressInfo SET [StreetAddress]='1234 Main Street', [City]='Dallas', [State]='TX', [PostalCode]='75201'"],"answer":["A","C"],"explanation":"INSERT 可省略欄位清單並依表欄位順序給值（A），也可先列欄位再給對應值（C）。B 把欄位與值的位置寫反，D 是更新既有列而非新增。","topic":"INSERT","multiple":true},{"id":46,"question":"Volunteer 資料表包含 ID 與 GivenName，資料列為 1 Tia、2 Susana、3 Joey。當志工資訊變更時必須更新資料表，您要將 Tia 的名字變更為 Kimberly，請問應使用哪一個陳述式？","options":["UPDATE Volunteer SET GivenName = 'Kimberly' WHERE GivenName = 'Tia'","UPDATE GivenName = 'Kimberly' FROM Volunteer WHERE GivenName = 'Tia'","SET GivenName = 'Kimberly' FROM Volunteer WHERE GivenName = 'Tia'","SET Volunteer GivenName = 'Kimberly' WHERE GivenName = 'Tia'"],"answer":["A"],"explanation":"UPDATE 語法是 UPDATE 資料表 SET 欄位 = 新值 WHERE 條件；WHERE 限定只改 Tia 那一列，避免改到所有志工。","topic":"UPDATE","multiple":false},{"id":47,"question":"請問哪一個 SQL 陳述式是資料操作語言 (DML) 陳述式？","options":["SELECT * INTO Employee FROM NewHires","INSERT INTO Employee VALUES ('Jack Smith')","ALTER TABLE Employee ADD EmployeeName Varchar","SELECT EmployeeName FROM Employee WHERE EmployeeName = 'Jack Smith'"],"answer":["B"],"explanation":"DML 負責操作資料，如 INSERT、UPDATE、DELETE；ALTER TABLE 是定義結構的 DDL，SELECT 則屬查詢。","topic":"DML 與 DDL","multiple":false},{"id":48,"question":"LoanedBooks 資料表中 Harry (New York, 2 books) 與 Harry (San Francisco, 3 books) 需要歸還，請問哪一個陳述式可正確更新他的資料？","options":["UPDATE LoanedBooks SET Books = 0 WHERE (Name 'Harry' OR City = 'San Francisco')","UPDATE LoanedBooks SET Books = 0 WHERE (Name In ('Harry','San Francisco'))","UPDATE LoanedBooks SET Books = 0 WHERE (Name = 'Harry' AND City = 'San Francisco')","UPDATE LoanedBooks SET Books = 0 WHERE ID = 4"],"answer":["C"],"explanation":"有兩個同名 Harry，必須用 Name 與 City 兩個條件以 AND 同時限定，才能只更新 San Francisco 的 Harry。用 OR 會連 New York 的 Harry 一起改掉。","topic":"UPDATE 與 AND","multiple":false},{"id":49,"question":"Products 資料表包含 ItemName、ItemDescription、Price。請問哪一個查詢會在 ItemDescription 資料行出現 chocolate 時擷取 Item 和 Price？","options":["SELECT ItemName, Price FROM Products WHERE ItemDescription LIKE '%chocolate%'","SELECT ItemName, Price FROM Products WHERE ItemDescription LIKE 'chocolate'","SELECT ItemName, Price FROM Products WHERE ItemDescription IN '%chocolate%'","SELECT ItemName, Price FROM Products WHERE ItemDescription = 'chocolate'"],"answer":["A"],"explanation":"LIKE '%chocolate%' 的 % 代表前後可有任意字元，表示說明中任何位置出現 chocolate 都符合；沒有 % 或用 = 只會比對整個欄位恰好等於 chocolate。","topic":"LIKE 萬用字元","multiple":false},{"id":50,"question":"Flight 資料表包含 ID、FlightNumber、OriginAirport、DestinationAirport、DepartureTime、ArrivalTime。您要顯示所有飛往拉瓜迪亞機場 (LGA) 且依最新抵達時間排序的航班。請為四個空格各選 A 或 B：空格1 A SELECT *／B SELECT OriginAirport；空格2 A FROM Flight／B FROM Airport；空格3 A WHERE DestinationAirport = 'LGA'／B WHERE OriginAirport = 'LGA'；空格4 A ORDER BY ArrivalTime DESC／B ORDER BY DepartureTime ASC。程式片段應如何排列？","options":["B、B、B、B","A、A、A、A","A、A、B、B","B、B、A、A"],"answer":["B"],"explanation":"目的地是 LGA，所以用 WHERE DestinationAirport = 'LGA'；最新抵達時間排前面要用 ORDER BY ArrivalTime DESC。完整查詢是 SELECT * FROM Flight WHERE DestinationAirport = 'LGA' ORDER BY ArrivalTime DESC，對應 A、A、A、A。","topic":"查詢片段排序","multiple":false},{"id":51,"question":"Road 資料表定義 RoadID INTEGER NOT NULL, Distance INTEGER NOT NULL，已有資料列 (1234, 22)、(1384, 34)。執行 INSERT INTO Road VALUES (1234, 36) 結果為何？","options":["語法錯誤","資料表中的新資料列","發生錯誤，指出不允許 NULL 值","發生錯誤，指出不允許重複的 ID"],"answer":["B"],"explanation":"RoadID 只有 NOT NULL、沒有宣告主要索引鍵或 UNIQUE，所以即使 1234 已存在也能再插入新資料列。NOT NULL 只禁止空值，不禁止重複。","topic":"NOT NULL 與主鍵","multiple":false},{"id":52,"question":"您需要使用 Employee 資料表中所有資料列填入名為 EmployeeCopy 的資料表，請問應使用哪一個陳述式？","options":["COPY * INTO Employee SELECT * FROM Employee","INSERT INTO EmployeeCopy SELECT * FROM Employee","INSERT * FROM Employee INTO EmployeeCopy","SELECT * INTO EmployeeCopy SELECT * FROM Employee"],"answer":["B"],"explanation":"INSERT INTO 目標表 SELECT ... FROM 來源表可把查詢到的所有資料列一次複製進已存在的 EmployeeCopy。其他選項語法順序錯誤。","topic":"INSERT INTO SELECT","multiple":false},{"id":53,"question":"Product 資料表包含 ProductDescription 和 ProductCategory。需要將 ProductCategory 值變更為 43，如果 ProductDescription 為 spoon，請問應使用哪一個陳述式？","options":["SET Product TO ProductCategory = 43 WHERE ProductDescription = 'spoon'","UPDATE Product SET ProductCategory = 43 WHERE ProductDescription = 'spoon'","SET Product WHERE ProductDescription 'spoon' TO ProductCategory = 43","UPDATE Product WHERE ProductDescription SET ProductCategory = 43"],"answer":["B"],"explanation":"更新資料列的正確語法是 UPDATE 資料表 SET 欄位 = 值 WHERE 條件。SET 不能單獨開頭，WHERE 也要放在 SET 之後。","topic":"UPDATE","multiple":false},{"id":54,"question":"您執行 DELETE 陳述式，以便從資料表中刪除 100 個資料列，僅刪除 40 個資料列之後，交易便失敗，請問資料庫的結果為何？","options":["資料表將損毀","交易將重新啟動","系統不會從資料表中刪除任何資料列","系統將從資料表中刪除 40 個資料列"],"answer":["C"],"explanation":"交易具有原子性，失敗時會回復（rollback）到交易開始前的狀態，所以已刪的 40 列也會還原。不要以為刪到一半就保留一半。","topic":"交易與回復","multiple":false},{"id":55,"question":"請問哪一個陳述式會刪除未輸入電話號碼的資料列？","options":["DELETE FROM Employee WHERE Phone IS NULL","DELETE FROM Employee WHERE Phone = NULLABLE","DELETE FROM Employee WHERE Phone = NULL","DELETE FROM Employee WHERE Phone IS NOT NULL"],"answer":["A"],"explanation":"判斷空值要用 IS NULL，不能用 = NULL，因為 NULL 代表未知、不等於任何值。IS NOT NULL 則是相反，找有輸入電話的列。","topic":"DELETE 與 NULL","multiple":false},{"id":56,"question":"Customers 資料表含 FirstName、LastName、PhoneNumber、Extension。您需要建立結果集，傳回 LastName、PhoneNumber 及 Extension，並依 LastName 排序。片段：A SELECT LastName, PhoneNumber, Extension；B SELECT FirstName, LastName；C FROM Customers；D ORDER BY LastName。程式片段應如何排列？","options":["A、B、D","D、C、C","C、C、D","A、C、D"],"answer":["D"],"explanation":"查詢順序是先 SELECT 要傳回的欄位，再 FROM 資料表，最後 ORDER BY LastName 排序，對應影片答案的 A、C、D。注意不要把 ORDER BY 放到 FROM 之前。","topic":"SELECT 排序","multiple":false},{"id":57,"question":"Building 資料表含 BuildingID、Address、InspectorID、InspectionDate。您需要顯示最近檢查的 10 棟大樓地址，InspectionDate 欄位允許 NULL。片段：A SELECT Address FROM Building；B WHERE InspectionDate IS NOT NULL；C ORDER BY InspectionDate ASC；D WHERE InspectionDate IS NULL；E ORDER BY InspectionDate DESC；F SELECT TOP 10 * FROM Building；G SELECT TOP 10 Address FROM Building。程式片段應如何排列？","options":["A、C、F","A、D、E","B、D、E","G、B、E"],"answer":["D"],"explanation":"要最近 10 筆，需依 InspectionDate 降冪排序並只取前 10 筆，同時 InspectionDate 為 NULL 代表未檢查、應排除，對應影片答案的 G、B、E。只排序不排除 NULL，或只取 10 筆不排序，都拿不到最近檢查的大樓。","topic":"TOP 與排序","multiple":false},{"id":58,"question":"ItemsOnOrder 資料表包含 ID、ItemNumber、Quantity、UnitPrice、LineItemTotal，您需要建立摘要結果，顯示訂單數、平均單行商品總計、最高單行商品總計，以及所有訂單商品的總計，請問應使用哪一個查詢？","options":["SELECT COUNT(ID), AVG(LineItemTotal), MAX(LineItemTotal), SUM(LineItemTotal) FROM ItemsOnOrder","SELECT SUM(ID), AVG(LineItemTotal), MAX(LineItemTotal), SUM(LineItemTotal) FROM ItemsOnOrder","SELECT COUNT(ID), AVG(UnitPrice+Quantity), MAX(UnitPrice+Quantity), SUM(UnitPrice+Quantity) FROM ItemsOnOrder GROUP BY ItemNumber, LineItemTotal","SELECT COUNT(ID), AVG(LineItemTotal), MAX(LineItemTotal), SUM(LineItemTotal) FROM ItemsOnOrder HAVING ItemNumber, Quantity, UnitPrice"],"answer":["A"],"explanation":"訂單數用 COUNT，平均、最高、總計分別用 AVG、MAX、SUM，計算對象都是 LineItemTotal。SUM(ID) 是把編號加起來，沒有意義；題目要整體摘要也不需要 GROUP BY 或 HAVING。","topic":"彙總函數","multiple":false},{"id":59,"question":"Sample Movie 建立在 Movie 資料表中：SELECT Title FROM Movie WHERE Title = 'Sample Movie' ORDER BY Title GROUP BY Title HAVING COUNT(*) = 1，執行時會出現語法錯誤，請問應如何修正？","options":["移除 ORDER BY 子句","移除 GROUP BY 子句","將 HAVING 子句變更為 HAVING COUNT(1)=1","將 HAVING 子句變更為 HAVING COUNT(Title)=1"],"answer":["A"],"explanation":"子句順序應為 WHERE → GROUP BY → HAVING → ORDER BY，本題把 ORDER BY 放在 GROUP BY 之前造成語法錯誤，依影片答案移除 ORDER BY。問題不在 COUNT(*) 的寫法。","topic":"GROUP BY 子句順序","multiple":false},{"id":60,"question":"Cars 資料表 LEFT OUTER JOIN Colors ON Cars.ColorID = Colors.ColorID。Cars 有 Sedan ColorID 2、Truck NULL、Minivan 1；Colors 有 Red 1、Gold 2，結果集有幾個資料列？","options":["0","2","3","6"],"answer":["C"],"explanation":"LEFT OUTER JOIN 保留左表 Cars 的全部 3 列：Sedan 對到 Gold、Minivan 對到 Red，Truck 的 ColorID 為 NULL 對不到顏色但仍保留、顏色欄為 NULL。所以共 3 列，不是只算對得到的 2 列。","topic":"LEFT OUTER JOIN","multiple":false},{"id":61,"question":"Products 資料表中要將 ItemNumber = 1 的商品價格提高 6%，請問哪一個查詢正確？","options":["UPDATE Products SET Price = Price / 1.06 WHERE ItemNumber = 1","ALTER Products SET Price = Price * 1.06 WHERE ItemNumber = 1","USE Products SET Price = Price * 1.06 WHERE ItemNumber = 1","UPDATE Products SET Price = Price * 1.06 WHERE ItemNumber = 1"],"answer":["D"],"explanation":"提高 6% 是乘以 1.06，修改資料用 UPDATE ... SET ... WHERE。除以 1.06 是降價，ALTER 是改資料表結構、不是改資料值。","topic":"UPDATE 計算","multiple":false},{"id":62,"question":"Product 資料表包含 ProductID 與 ProductCategory，請問哪一個資料庫詞彙最適合用來描述 ProductID 與 ProductCategory 之間的關聯性？","options":["世代","組合","決定性","功能相依","關聯相依"],"answer":["D"],"explanation":"知道 ProductID 就能決定它的 ProductCategory，這種「一個欄位決定另一個欄位」的關係叫功能相依（functional dependency）。這也是正規化時判斷欄位該放哪張表的依據。","topic":"功能相依","multiple":false},{"id":63,"question":"您需要停用 User1 檢視 Customer 資料表中資料的存取權，請問應使用哪一個陳述式？","options":["REMOVE User1 FROM Customer","REVOKE User1 FROM Customer","REMOVE SELECT ON Customer FROM User1","REVOKE SELECT ON Customer FROM User1"],"answer":["D"],"explanation":"收回權限用 REVOKE，格式是 REVOKE 權限 ON 資料表 FROM 使用者；檢視資料的權限是 SELECT。SQL 沒有 REMOVE 這個收回權限的指令。","topic":"REVOKE 權限","multiple":false},{"id":64,"question":"您正在設定關聯式資料庫中某個資料表的結構，某個資料表有一個叢集索引。請選取正確的選項以完成敘述：①叢集索引可提升以下查詢的效能：A 傳回大型結果集、B 傳回許多資料列、C 不用 ORDER BY 或 GROUP BY。②叢集索引可提升以下資料行查詢的效能：A 唯一值、B 高度存取、C 並非唯一或包含許多共同值。","options":["A、A","B、B","C、A","C、C"],"answer":["B"],"explanation":"依影片答案兩空都選 B：叢集索引把資料列依索引順序實際存放，適合傳回許多相鄰資料列的查詢，也適合用在高度存取（常被查詢）的資料行。注意一個資料表只能有一個叢集索引，要留給最常查的欄位。","topic":"叢集索引","multiple":false},{"id":65,"question":"寵物比賽資料表包含 ID、Event、Year、PetID、Birthdate、City，請問哪一個資料行可防止資料表成為第三正規形式？","options":["ID","Year","Birthdate","PetID"],"answer":["C"],"explanation":"Birthdate 是寵物本身的屬性、由 PetID 決定，而不是由比賽紀錄的主鍵直接決定，形成遞移相依，所以違反第三正規形式。作法是把 Birthdate 移到寵物資料表。","topic":"第三正規形式","multiple":false},{"id":66,"question":"請問哪一個陳述式會建立索引？","options":["CREATE TABLE Employee(EmployeeID INTEGER PRIMARY KEY)","CREATE TABLE Employee(EmployeeID INTEGER INDEX)","CREATE TABLE Employee(EmployeeID INTEGER NULL)","CREATE TABLE Employee(EmployeeID INTEGER DISTINCT)"],"answer":["A"],"explanation":"建立 PRIMARY KEY 時，資料庫會自動為主鍵建立索引。INDEX、DISTINCT 不是這樣寫在欄位定義後面的關鍵字，NULL 只是允許空值。","topic":"主鍵與索引","multiple":false},{"id":67,"question":"您需要將資料庫正規化為第二正規形式，請問您必須符合哪兩項需求？（請選擇 2 個答案）","options":["排除複合索引鍵","排除重複資料列","排除外部索引鍵","排除重複記錄"],"answer":["B","D"],"explanation":"本題題庫答案是 B、D（排除重複資料列、排除重複記錄），考試遇到相同選項先照題庫選。概念上第二正規形式的核心是消除部分相依；複合鍵與外部索引鍵本身不是要排除的東西。","topic":"第二正規形式","multiple":true},{"id":68,"question":"Product 資料表包含 Category、ProductName、Price，查詢 SELECT ProductName, Price FROM Product WHERE Category = 'Science Books'，請問以下何者能讓這個搜尋更有效率？","options":["Category 資料行的非叢集索引","Price 資料行的非叢集索引","ProductName 資料行的叢集索引","Price 資料行的叢集索引"],"answer":["A"],"explanation":"WHERE 條件用 Category 篩選，所以在 Category 上建索引才能快速找到符合的列；Category 值會重複、適合非叢集索引。索引要建在篩選欄位，不是建在要顯示的 ProductName 或 Price 上。","topic":"非叢集索引","multiple":false},{"id":69,"question":"對於下列每一項敘述，若正確為 ○、錯誤為 ×：①完整資料庫備份就是整個資料庫中所有資料的複本。②交易紀錄備份會備份資料庫中的所有資料。③差異備份只會備份上次完整備份之後變更的資料。④標準磁碟機會利用還原復原處理受損的資料庫。請問正確順序為何？","options":["○、○、○、○","○、×、×、○","×、○、○、×","○、○、×、○"],"answer":["A"],"explanation":"本題題庫答案是 A（○、○、○、○），考試遇到相同題目先照題庫選。概念上要記：完整備份備份全部資料；差異備份只備份上次完整備份後變更的部分；交易紀錄備份主要備份交易紀錄、不是整個資料庫的完整複本。","topic":"備份與還原","multiple":false}];
 const KEY='its-database-quiz-v1';
+const SUPABASE_URL='https://wvvcbldfnmygkkdhkcqm.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_RVA-_w2y1USgRsfweD-dqw_JWNiRdH4';
+const cloudConfigured=Boolean(SUPABASE_URL&&SUPABASE_PUBLISHABLE_KEY&&window.supabase);
+const db=cloudConfigured?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):null;
+let currentUser=null,authMode='login',cloudReady=false,syncTimer=null,recommendedIds=[];
 const byId=Object.fromEntries(QUESTIONS.map(q=>[q.id,q]));
 let state=loadState();
 let selected=[];
 let cursor=-1;
 let touchStart=null;
-function defaultState(){return{attempts:0,correct:0,wrongIds:[],session:null}}
-function loadState(){try{return Object.assign(defaultState(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return defaultState()}}
-function save(){localStorage.setItem(KEY,JSON.stringify(state));renderStats()}
+function defaultState(){return{attempts:0,correct:0,wrongIds:[],session:null,history:[]}}
+function loadState(){try{const s=Object.assign(defaultState(),JSON.parse(localStorage.getItem(KEY)||'{}'));if(!Array.isArray(s.history))s.history=[];if(!Array.isArray(s.wrongIds))s.wrongIds=[];return s}catch(e){return defaultState()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderStats();scheduleCloudSync()}
+function scheduleCloudSync(){
+  if(!db||!currentUser||!cloudReady)return;
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(async()=>{
+    const {error}=await db.from('user_state').upsert({user_id:currentUser.id,state,updated_at:new Date().toISOString()});
+    if(error)console.warn('雲端同步失敗',error.message);
+  },500);
+}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function letters(arr){return arr.join('、')}
-function show(id){['home','quiz','result','browse'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'})}
+function show(id){['home','quiz','result','browse','auth','analysis'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'})}
 function renderStats(){
   document.getElementById('statAnswered').textContent=state.attempts;
   document.getElementById('statRate').textContent=state.attempts?Math.round(state.correct/state.attempts*100)+'%':'—';
@@ -117,7 +161,7 @@ function renderStats(){
   const days=Math.ceil((new Date('2026-12-28T00:00:00+08:00')-new Date())/86400000);
   document.getElementById('countdown').textContent=days>0?`，還有 ${days} 天`:days===0?'，就是今天':'';
 }
-function modeName(m){return{sequence:'順序練習',random:'隨機練習',wrong:'錯題複習'}[m]||m}
+function modeName(m){return{sequence:'順序練習',random:'隨機練習',wrong:'錯題複習',weak:'弱點加強'}[m]||m}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function startMode(mode){
   let ids=QUESTIONS.map(q=>q.id);
@@ -132,6 +176,11 @@ function replaySession(){
   const old=state.session;if(!old||!old.ids.length)return;
   const ids=[...old.ids];
   state.session={mode:old.mode,ids,index:0,answers:{},completed:false,optionOrders:Object.fromEntries(ids.map(id=>[id,shuffle(byId[id].options.map((_,i)=>i))]))};
+  save();renderQuestion();show('quiz');
+}
+function startCustom(ids,mode='weak'){
+  ids=[...new Set(ids)].filter(id=>byId[id]);if(!ids.length)return;
+  state.session={mode,ids,index:0,answers:{},completed:false,optionOrders:Object.fromEntries(ids.map(id=>[id,shuffle(byId[id].options.map((_,i)=>i))]))};
   save();renderQuestion();show('quiz');
 }
 function currentQ(){return byId[state.session.ids[state.session.index]]}
@@ -203,7 +252,10 @@ function submitAnswer(){
   state.attempts++;if(ok)state.correct++;
   if(!ok&&!state.wrongIds.includes(q.id))state.wrongIds.push(q.id);
   if(ok&&s.mode==='wrong')state.wrongIds=state.wrongIds.filter(id=>id!==q.id);
+  const record={client_id:(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2)),question_id:q.id,topic:q.topic,correct:ok,selected:[...selected],mode:s.mode,created_at:new Date().toISOString()};
+  state.history=[...(state.history||[]),record].slice(-2000);
   save();renderOptions();renderFeedback();renderGrid();
+  if(db&&currentUser)db.from('attempts').upsert({user_id:currentUser.id,...record},{onConflict:'user_id,client_id',ignoreDuplicates:true}).then(({error})=>{if(error)console.warn('作答紀錄同步失敗',error.message)});
 }
 function renderFeedback(){
   const q=currentQ(),saved=state.session.answers[q.id],box=document.getElementById('feedback');
@@ -244,7 +296,183 @@ function renderBrowse(){
   const list=QUESTIONS.filter(q=>(!topic||q.topic===topic)&&(!kw||String(q.id)===kw||(q.question+' '+q.topic+' '+q.options.join(' ')).toLowerCase().includes(kw)));
   document.getElementById('browseList').innerHTML=list.length?list.map(q=>`<details><summary>第 ${q.id} 題 · ${esc(q.topic)}${q.multiple?' · 複選':''}<br>${esc(q.question)}</summary><ol type="A">${q.options.map(o=>`<li>${esc(o)}</li>`).join('')}</ol><p class="answer">正確答案：${letters(q.answer)}</p><p><b>解析：</b>${esc(q.explanation)}</p></details>`).join(''):'<p class="muted">找不到符合的題目。</p>';
 }
-function clearRecords(){if(confirm('確定要清除作答紀錄、錯題本與進度嗎？')){state=defaultState();save();goHome()}}
+async function clearRecords(){
+  if(!confirm(currentUser?'確定要清除本機與雲端的作答紀錄、錯題本與進度嗎？':'確定要清除作答紀錄、錯題本與進度嗎？'))return;
+  state=defaultState();localStorage.setItem(KEY,JSON.stringify(state));renderStats();
+  if(db&&currentUser){
+    await db.from('attempts').delete().eq('user_id',currentUser.id);
+    await db.from('user_state').upsert({user_id:currentUser.id,state,updated_at:new Date().toISOString()});
+  }
+  goHome();
+}
+
+
+function renderAccount(){
+  const title=document.getElementById('accountTitle'),hint=document.getElementById('accountHint');
+  const authBtn=document.getElementById('authBtn'),logoutBtn=document.getElementById('logoutBtn');
+  if(currentUser){
+    const name=currentUser.user_metadata?.display_name||currentUser.email;
+    title.textContent='你好，'+name;
+    hint.textContent='雲端同步已開啟：'+currentUser.email;
+    authBtn.classList.add('hidden');logoutBtn.classList.remove('hidden');
+  }else{
+    title.textContent='訪客模式';
+    hint.textContent=cloudConfigured?'登入後可同步手機與電腦紀錄，並查看個人弱點分析。':'雲端帳號尚未連接，目前紀錄只存在這台裝置。';
+    authBtn.classList.remove('hidden');logoutBtn.classList.add('hidden');
+  }
+}
+function setAuthMessage(text,error=false){
+  const box=document.getElementById('authMessage');
+  box.textContent=text;box.classList.toggle('hidden',!text);box.classList.toggle('error',error);
+}
+function setAuthMode(mode){
+  authMode=mode;
+  document.getElementById('loginTab').classList.toggle('active',mode==='login');
+  document.getElementById('registerTab').classList.toggle('active',mode==='register');
+  document.getElementById('nameField').classList.toggle('hidden',mode!=='register');
+  document.getElementById('emailField').classList.toggle('hidden',mode==='recovery');
+  document.getElementById('authPassword').autocomplete=mode==='login'?'current-password':'new-password';
+  document.getElementById('authSubmit').textContent=mode==='register'?'建立帳號':mode==='recovery'?'設定新密碼':'登入';
+  setAuthMessage('');
+}
+function showAuth(mode='login'){
+  if(currentUser){showAnalysis();return}
+  setAuthMode(mode);show('auth');
+  if(!cloudConfigured)setAuthMessage('雲端帳號服務尚未連接完成，請先用訪客模式練習。',true);
+}
+async function submitAuth(e){
+  e.preventDefault();
+  if(!db){setAuthMessage('雲端帳號服務尚未連接完成。',true);return}
+  const email=document.getElementById('authEmail').value.trim();
+  const password=document.getElementById('authPassword').value;
+  const name=document.getElementById('authName').value.trim();
+  const btn=document.getElementById('authSubmit');btn.disabled=true;
+  try{
+    if(authMode==='recovery'){
+      const {error}=await db.auth.updateUser({password});
+      if(error)throw error;
+      setAuthMessage('新密碼設定完成，正在進入你的帳號…');
+      const {data}=await db.auth.getUser();
+      if(data.user)await handleSignedIn(data.user);
+      return;
+    }
+    if(authMode==='register'){
+      const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{display_name:name||email.split('@')[0]}}});
+      if(error)throw error;
+      if(data.session&&data.user){await handleSignedIn(data.user);return}
+      setAuthMode('login');document.getElementById('authEmail').value=email;setAuthMessage('註冊成功，請到 Email 點確認連結，之後回來登入。');
+    }else{
+      const {data,error}=await db.auth.signInWithPassword({email,password});
+      if(error)throw error;
+      await handleSignedIn(data.user);
+    }
+  }catch(err){
+    setAuthMessage(translateAuthError(err.message),true);
+  }finally{btn.disabled=false}
+}
+function translateAuthError(msg=''){
+  if(/invalid login credentials/i.test(msg))return 'Email 或密碼不正確，請再確認一次。';
+  if(/email not confirmed/i.test(msg))return 'Email 尚未確認，請先到信箱點確認連結。';
+  if(/user already registered/i.test(msg))return '這個 Email 已經註冊過了，請直接登入。';
+  if(/password/i.test(msg)&&/6|least/i.test(msg))return '密碼至少需要 6 個字元。';
+  return msg||'操作失敗，請稍後再試。';
+}
+async function resetPassword(){
+  if(!db){setAuthMessage('雲端帳號服務尚未連接完成。',true);return}
+  const email=document.getElementById('authEmail').value.trim();
+  if(!email){setAuthMessage('請先輸入 Email，再按忘記密碼。',true);return}
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  setAuthMessage(error?translateAuthError(error.message):'重設密碼信已寄出，請到 Email 查看。',!!error);
+}
+async function signOut(){
+  if(db)await db.auth.signOut();
+  currentUser=null;cloudReady=false;renderAccount();goHome();
+}
+function mergeStates(local,cloud){
+  if(!cloud)return local;
+  const base=(cloud.attempts||0)>=(local.attempts||0)?cloud:local;
+  const historyMap=new Map();
+  [...(cloud.history||[]),...(local.history||[])].forEach(r=>{if(r&&r.client_id)historyMap.set(r.client_id,r)});
+  return {...defaultState(),...base,history:[...historyMap.values()].sort((a,b)=>String(a.created_at).localeCompare(String(b.created_at))).slice(-2000),wrongIds:[...new Set([...(cloud.wrongIds||[]),...(local.wrongIds||[])])]};
+}
+async function handleSignedIn(user,navigate=true){
+  currentUser=user;cloudReady=false;renderAccount();
+  const name=user.user_metadata?.display_name||user.email.split('@')[0];
+  await db.from('profiles').upsert({id:user.id,display_name:name,updated_at:new Date().toISOString()});
+  const [{data:cloudRow},{data:attemptRows}]=await Promise.all([
+    db.from('user_state').select('state').eq('user_id',user.id).maybeSingle(),
+    db.from('attempts').select('client_id,question_id,topic,correct,selected,mode,created_at').eq('user_id',user.id).order('created_at',{ascending:true}).limit(5000)
+  ]);
+  const local=loadState();
+  state=mergeStates(local,cloudRow?.state);
+  const historyMap=new Map((state.history||[]).map(r=>[r.client_id,r]));
+  (attemptRows||[]).forEach(r=>historyMap.set(r.client_id,r));
+  state.history=[...historyMap.values()].sort((a,b)=>String(a.created_at).localeCompare(String(b.created_at))).slice(-2000);
+  if(state.history.length>state.attempts){state.attempts=state.history.length;state.correct=state.history.filter(r=>r.correct).length}
+  localStorage.setItem(KEY,JSON.stringify(state));renderStats();
+  const missing=(local.history||[]).filter(r=>!(attemptRows||[]).some(a=>a.client_id===r.client_id));
+  if(missing.length)await db.from('attempts').upsert(missing.map(r=>({user_id:user.id,...r})),{onConflict:'user_id,client_id',ignoreDuplicates:true});
+  cloudReady=true;scheduleCloudSync();renderAccount();if(navigate)showAnalysis();else renderStats();
+}
+async function initAuth(){
+  renderAccount();
+  if(!db)return;
+  if(location.hash.includes('type=recovery'))showAuth('recovery');
+  const {data}=await db.auth.getSession();
+  if(data.session?.user&&authMode!=='recovery')await handleSignedIn(data.session.user,false);
+  db.auth.onAuthStateChange(async(event,session)=>{
+    if(event==='PASSWORD_RECOVERY'){showAuth('recovery');return}
+    if(event==='SIGNED_IN'&&session?.user&&(!currentUser||currentUser.id!==session.user.id))await handleSignedIn(session.user);
+    if(event==='SIGNED_OUT'){currentUser=null;cloudReady=false;renderAccount()}
+  });
+}
+function analysisData(){
+  const history=[...(state.history||[])].sort((a,b)=>String(a.created_at).localeCompare(String(b.created_at)));
+  const byQuestion={},byTopic={};
+  history.forEach(r=>{
+    const q=byId[r.question_id];if(!q)return;
+    byQuestion[r.question_id]??={id:r.question_id,topic:q.topic,attempts:0,correct:0,wrong:0,lastCorrect:null,lastAt:null};
+    const item=byQuestion[r.question_id];item.attempts++;item.correct+=r.correct?1:0;item.wrong+=r.correct?0:1;item.lastCorrect=r.correct;item.lastAt=r.created_at;
+    byTopic[q.topic]??={topic:q.topic,attempts:0,correct:0,questions:new Set()};
+    byTopic[q.topic].attempts++;byTopic[q.topic].correct+=r.correct?1:0;byTopic[q.topic].questions.add(r.question_id);
+  });
+  const topics=Object.values(byTopic).map(t=>({...t,rate:t.attempts?Math.round(t.correct/t.attempts*100):0,coverage:t.questions.size})).sort((a,b)=>a.rate-b.rate||b.attempts-a.attempts);
+  const weak=Object.values(byQuestion).map(q=>({...q,rate:Math.round(q.correct/q.attempts*100),score:q.wrong*3+(q.lastCorrect?0:4)+(100-Math.round(q.correct/q.attempts*100))/25})).filter(q=>q.wrong>0||q.rate<80).sort((a,b)=>b.score-a.score);
+  const unseen=QUESTIONS.filter(q=>!byQuestion[q.id]).map(q=>q.id);
+  recommendedIds=[...new Set([...weak.map(q=>q.id),...state.wrongIds,...unseen])].slice(0,15);
+  const accuracy=history.length?Math.round(history.filter(r=>r.correct).length/history.length*100):0;
+  const coverage=Math.round(Object.keys(byQuestion).length/QUESTIONS.length*100);
+  const recent=history.slice(-20),recentRate=recent.length?Math.round(recent.filter(r=>r.correct).length/recent.length*100):0;
+  const readiness=history.length?Math.round(accuracy*.45+coverage*.3+recentRate*.25):0;
+  const days=new Set(history.map(r=>String(r.created_at).slice(0,10)));
+  return {history,topics,weak,unseen,accuracy,coverage,recentRate,readiness,activeDays:days.size};
+}
+function showAnalysis(){
+  const a=analysisData(),box=document.getElementById('analysisContent');
+  const loginNote=currentUser?'':'<div class="auth-message">目前是訪客分析，紀錄只在這台裝置。登入後會同步到手機與電腦。</div>';
+  if(!a.history.length){
+    box.innerHTML=loginNote+'<div class="plan"><b>還沒有足夠資料可以分析。</b><br>先練一輪順序或隨機題目，我就能找出你最常錯的題目與主題。</div><div class="actions"><button class="btn" onclick="startMode(\'sequence\')">開始順序練習</button>'+(currentUser?'':'<button class="btn secondary" onclick="showAuth(\'login\')">登入同步</button>')+'</div>';
+    show('analysis');return;
+  }
+  const weakestTopic=a.topics[0];
+  box.innerHTML=loginNote+`
+    <div class="analysis-grid">
+      <div class="stat"><b>${a.readiness}%</b><span>考試準備度</span></div>
+      <div class="stat"><b>${a.accuracy}%</b><span>整體答對率</span></div>
+      <div class="stat"><b>${a.coverage}%</b><span>題庫覆蓋率</span></div>
+      <div class="stat"><b>${a.activeDays}</b><span>練習天數</span></div>
+    </div>
+    <div class="plan"><b>建議下一步：</b>${weakestTopic?`先加強「${esc(weakestTopic.topic)}」，目前答對率 ${weakestTopic.rate}%。`:''}${a.unseen.length?`還有 ${a.unseen.length} 題沒練過，建議把覆蓋率先拉高。`:'69 題都已經練過了，現在重點是把反覆答錯的題目練到穩定。'}<div class="actions"><button class="btn" onclick="startCustom(recommendedIds,'weak')">開始弱點加強（${recommendedIds.length} 題）</button><button class="btn secondary" onclick="exportReport()">下載學習報告</button></div></div>
+    <div class="analysis-section"><h3>各主題答對率</h3>${a.topics.map(t=>`<div class="topic-row"><strong>${esc(t.topic)}</strong><div class="meter"><i style="width:${t.rate}%"></i></div><span>${t.rate}%</span><span class="muted" style="grid-column:1/4;font-size:13px">作答 ${t.attempts} 次 · 已練 ${t.coverage} 題</span></div>`).join('')}</div>
+    <div class="analysis-section"><h3>最需要加強的題目</h3>${a.weak.length?a.weak.slice(0,10).map(q=>`<div class="weak-item"><div><span class="badge">第 ${q.id} 題 · ${esc(q.topic)}</span><p>${esc(byId[q.id].question)}</p><p>答錯 ${q.wrong} 次 · 作答 ${q.attempts} 次 · 答對率 ${q.rate}%${q.lastCorrect?' · 最近一次已答對':' · 最近一次答錯'}</p></div><button class="btn secondary" onclick="startCustom([${q.id}],'weak')">只練這題</button></div>`).join(''):'<p class="muted">目前沒有明顯弱點題，繼續用隨機模式驗收。</p>'}</div>`;
+  show('analysis');
+}
+function exportReport(){
+  const a=analysisData();
+  const rows=[['題號','主題','作答次數','答錯次數','答對率'],...a.weak.map(q=>[q.id,q.topic,q.attempts,q.wrong,q.rate+'%'])];
+  const csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const aEl=document.createElement('a');aEl.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));aEl.download='ITS學習分析.csv';aEl.click();URL.revokeObjectURL(aEl.href);
+}
 
 function applyTheme(theme){
   document.documentElement.dataset.theme=theme;
@@ -253,7 +481,7 @@ function applyTheme(theme){
   if(btn)btn.textContent=theme==='dark'?'淺色模式':'深色模式';
 }
 function toggleTheme(){applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')}
-function visibleSection(){return ['home','quiz','result','browse'].find(id=>!document.getElementById(id).classList.contains('hidden'))}
+function visibleSection(){return ['home','quiz','result','browse','auth','analysis'].find(id=>!document.getElementById(id).classList.contains('hidden'))}
 function nextQuestion(){
   const s=state.session;if(!s)return;
   if(s.index===s.ids.length-1){if(s.answers[currentQ().id])finish();return}
@@ -271,6 +499,11 @@ document.addEventListener('keydown',e=>{
     else if(key==='2')startMode('random');
     else if(key==='3'&&state.wrongIds.length)startMode('wrong');
     else if(key.toLowerCase()==='b')showBrowse();
+    else if(key.toLowerCase()==='a')showAnalysis();
+    return;
+  }
+  if(view==='auth'||view==='analysis'){
+    if(key==='Escape')goHome();
     return;
   }
   if(view==='browse'){
@@ -330,6 +563,7 @@ quizEl.addEventListener('touchend',e=>{
 },{passive:true});
 applyTheme(localStorage.getItem(KEY+'-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 renderStats();
+initAuth();
 </script>
 </body>
 </html>
