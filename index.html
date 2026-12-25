@@ -67,7 +67,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:26px;font
     <h2 class="qtitle" id="questionText"></h2>
     <div class="options" id="options"></div>
     <div id="feedback" aria-live="polite"></div>
-    <div class="keyboard-hint"><span>電腦快捷鍵</span><kbd>↑</kbd><kbd>↓</kbd><span>移動選項</span><kbd>Space</kbd><span>選取</span><kbd>Enter</kbd><span>送出 / 下一題</span><kbd>←</kbd><kbd>→</kbd><span>切換題目</span><kbd>A</kbd>–<kbd>D</kbd><span>快速選答案</span></div>
+    <div class="keyboard-hint"><span>電腦快捷鍵</span><kbd>↑</kbd><kbd>↓</kbd><span>移動選項</span><kbd>Space</kbd><span>選取</span><kbd>Enter</kbd><span>直接送出 / 下一題</span><kbd>←</kbd><kbd>→</kbd><span>切換題目</span><kbd>A</kbd>–<kbd>D</kbd><span>快速選答案</span></div>
     <div class="nav">
       <button class="btn secondary" onclick="goHome()">回首頁</button>
       <div class="right">
@@ -270,8 +270,13 @@ document.addEventListener('keydown',e=>{
   else if(key==='Enter'){
     e.preventDefault();
     if(saved)nextQuestion();
-    else if(selected.length===q.answer.length)submitAnswer();
-    else toggleOption(String.fromCharCode(65+cursor));
+    else{
+      const L=String.fromCharCode(65+cursor);
+      if(!q.multiple)selected=[L];
+      else if(!selected.includes(L))selected=[...selected,L].slice(-q.answer.length);
+      renderOptions();
+      if(selected.length===q.answer.length)submitAnswer();
+    }
   }
   else if(/^[a-dA-D]$/.test(key)&&!saved){
     const i=key.toUpperCase().charCodeAt(0)-65;
