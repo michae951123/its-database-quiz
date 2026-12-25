@@ -125,6 +125,12 @@ function startMode(mode){
   save();renderQuestion();show('quiz');
 }
 function continueSession(){if(state.session){renderQuestion();show('quiz')}}
+function replaySession(){
+  const old=state.session;if(!old||!old.ids.length)return;
+  const ids=[...old.ids];
+  state.session={mode:old.mode,ids,index:0,answers:{},completed:false,optionOrders:Object.fromEntries(ids.map(id=>[id,shuffle(byId[id].options.map((_,i)=>i))]))};
+  save();renderQuestion();show('quiz');
+}
 function currentQ(){return byId[state.session.ids[state.session.index]]}
 function ensureOptionOrders(){
   const s=state.session;if(!s)return;
@@ -220,7 +226,7 @@ function finish(){
   const answered=Object.values(s.answers),correct=answered.filter(a=>a.correct).length;
   const wrong=s.ids.filter(id=>s.answers[id]&&!s.answers[id].correct);
   const unanswered=s.ids.length-answered.length;
-  document.getElementById('result').innerHTML=`<div class="pill">${modeName(s.mode)}完成</div><div class="score">${correct} / ${s.ids.length}</div><p class="muted">答對率 ${Math.round(correct/s.ids.length*100)}%${unanswered?`，還有 ${unanswered} 題未作答`:''}</p>${wrong.length?`<div class="wronglist"><h3>本輪錯題</h3><p>${wrong.map(id=>'第 '+id+' 題').join('、')}</p></div>`:'<h3>全部答對，太棒了！</h3>'}<div class="actions" style="justify-content:center">${wrong.length?'<button class="btn" onclick="startMode(\'wrong\')">只練錯題</button>':''}<button class="btn secondary" onclick="startMode('${s.mode}')">再練一輪</button><button class="btn secondary" onclick="goHome()">回首頁</button></div>`;
+  document.getElementById('result').innerHTML=`<div class="pill">${modeName(s.mode)}完成</div><div class="score">${correct} / ${s.ids.length}</div><p class="muted">答對率 ${Math.round(correct/s.ids.length*100)}%${unanswered?`，還有 ${unanswered} 題未作答`:''}</p>${wrong.length?`<div class="wronglist"><h3>本輪錯題</h3><p>${wrong.map(id=>'第 '+id+' 題').join('、')}</p></div>`:'<h3>全部答對，太棒了！</h3>'}<div class="actions" style="justify-content:center">${wrong.length?'<button class="btn" onclick="startMode(\'wrong\')">只練錯題</button>':''}<button class="btn secondary" onclick="replaySession()">再練一輪</button><button class="btn secondary" onclick="goHome()">回首頁</button></div>`;
   show('result');
 }
 function goHome(){renderStats();show('home')}
@@ -270,7 +276,7 @@ document.addEventListener('keydown',e=>{
     return;
   }
   if(view==='result'){
-    if(key==='Escape'||key==='Enter')goHome();
+    if(key==='Enter')replaySession();else if(key==='Escape')goHome();
     return;
   }
   if(view!=='quiz'||!state.session)return;
