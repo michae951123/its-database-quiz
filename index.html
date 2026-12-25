@@ -4,32 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="ITS 資料庫證照 69 題重複練習，附答案解析、隨機出題與錯題複習。">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%232563eb%22/><text x=%2250%22 y=%2268%22 font-size=%2254%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22>DB</text></svg>">
 <title>ITS 資料庫證照練習</title>
 <style>
-:root{color-scheme:light;--bg:#f4f7fb;--card:#fff;--text:#172033;--muted:#667085;--line:#dbe3ef;--blue:#2563eb;--blue2:#1d4ed8;--green:#15803d;--greenbg:#dcfce7;--red:#b91c1c;--redbg:#fee2e2;--amber:#92400e;--amberbg:#fef3c7;--shadow:0 12px 32px rgba(15,23,42,.08)}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC",sans-serif;background:linear-gradient(180deg,#eaf1ff 0,#f4f7fb 280px);color:var(--text)}
-button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(920px,100%);margin:0 auto;padding:20px 16px 44px}
-.hero{padding:22px 4px 16px}.eyebrow{color:var(--blue);font-weight:800;letter-spacing:.08em;font-size:13px}.hero h1{font-size:clamp(30px,7vw,52px);line-height:1.08;margin:8px 0}.hero p{color:var(--muted);line-height:1.7;margin:0}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.stat{padding:16px}.stat b{display:block;font-size:26px}.stat span{color:var(--muted);font-size:13px}
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mode{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:20px;box-shadow:var(--shadow);transition:.15s}.mode:hover{transform:translateY(-2px);border-color:#93c5fd}.mode:disabled{opacity:.45;cursor:not-allowed;transform:none}.mode .icon{font-size:28px}.mode h2{margin:10px 0 6px;font-size:20px}.mode p{margin:0;color:var(--muted);line-height:1.6}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:800;background:var(--blue);color:#fff}.btn:hover{background:var(--blue2)}.btn.secondary{background:#e8eef9;color:#1e3a8a}.btn.danger{background:#fff1f2;color:var(--red);border:1px solid #fecdd3}.btn:disabled{opacity:.45;cursor:not-allowed}
-.card{padding:22px;margin-top:16px}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.pill{display:inline-flex;padding:5px 10px;border-radius:999px;background:#e0ebff;color:#1e40af;font-size:13px;font-weight:800}.pill.multi{background:var(--amberbg);color:var(--amber)}
-.progress{height:10px;background:#e5eaf3;border-radius:999px;overflow:hidden;margin:14px 0}.bar{height:100%;background:var(--blue);width:0;transition:width .2s}.qtitle{font-size:clamp(20px,4.5vw,28px);line-height:1.55;margin:14px 0 18px;overflow-wrap:anywhere}
-.options{display:grid;gap:10px}.option{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:15px;line-height:1.6;overflow-wrap:anywhere}.option:hover{border-color:#93c5fd}.option.selected{border-color:var(--blue);background:#eff6ff}.option.correct{border-color:var(--green);background:var(--greenbg)}.option.wrong{border-color:var(--red);background:var(--redbg)}.letter{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#e8eef9;font-weight:900}.selected .letter{background:var(--blue);color:#fff}.correct .letter{background:var(--green);color:#fff}.wrong .letter{background:var(--red);color:#fff}
-.feedback{border-radius:16px;padding:16px;line-height:1.75;margin-top:16px}.feedback.ok{background:var(--greenbg);color:#14532d}.feedback.no{background:var(--redbg);color:#7f1d1d}.feedback h3{margin:0 0 6px}.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}.nav .right{display:flex;gap:10px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin-top:14px}.grid button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px;font-weight:800}.grid button.current{outline:3px solid #bfdbfe;border-color:var(--blue)}.grid button.done{background:#e0ebff}.grid button.bad{background:var(--redbg);color:var(--red)}
-.searchbar{display:grid;grid-template-columns:1fr 190px;gap:10px;margin:14px 0}.searchbar input,.searchbar select{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px;background:#fff}details{border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;background:#fff}summary{cursor:pointer;font-weight:800;line-height:1.6}details p,details li{line-height:1.7}.answer{color:var(--green);font-weight:900}.muted{color:var(--muted)}.result{text-align:center}.score{font-size:64px;font-weight:950;margin:8px}.wronglist{text-align:left;line-height:1.8}
-footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:24px;font-size:14px}
-@media(max-width:680px){.stats{grid-template-columns:repeat(2,1fr)}.modes{grid-template-columns:1fr}.card{padding:18px}.searchbar{grid-template-columns:1fr}.nav .btn{flex:1}.nav .right{flex:1}.hero{padding-top:10px}}
+:root{color-scheme:light;--bg:#eef3fb;--card:#ffffff;--card2:#f8faff;--text:#172033;--muted:#667085;--line:#dbe3ef;--blue:#2563eb;--blue2:#1d4ed8;--cyan:#0891b2;--violet:#7c3aed;--green:#15803d;--greenbg:#dcfce7;--red:#b91c1c;--redbg:#fee2e2;--amber:#92400e;--amberbg:#fef3c7;--shadow:0 16px 40px rgba(15,23,42,.09);--soft:#e8eef9;--pill:#e0ebff;--pilltext:#1e40af}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0b1220;--card:#121c2e;--card2:#162238;--text:#eef4ff;--muted:#a8b5ca;--line:#263650;--blue:#3b82f6;--blue2:#60a5fa;--cyan:#22d3ee;--violet:#a78bfa;--green:#4ade80;--greenbg:#12351f;--red:#f87171;--redbg:#3b171c;--amber:#fbbf24;--amberbg:#3a2a0b;--shadow:0 18px 44px rgba(0,0,0,.32);--soft:#1b2a44;--pill:#1d3461;--pilltext:#bfdbfe}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC",sans-serif;background:radial-gradient(circle at 8% -5%,rgba(37,99,235,.24),transparent 34rem),radial-gradient(circle at 100% 0,rgba(124,58,237,.18),transparent 30rem),var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid rgba(59,130,246,.45);outline-offset:2px}.wrap{width:min(980px,100%);margin:0 auto;padding:22px 16px 48px}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:34px;color:#fff;background:linear-gradient(135deg,#1d4ed8,#2563eb 48%,#7c3aed);box-shadow:0 24px 55px rgba(37,99,235,.28)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.13)}.hero:before{width:280px;height:280px;right:-90px;top:-150px}.hero:after{width:170px;height:170px;right:110px;bottom:-130px}.hero>*{position:relative;z-index:1}.eyebrow{font-weight:900;letter-spacing:.14em;font-size:13px;opacity:.86}.hero h1{font-size:clamp(34px,7vw,58px);line-height:1.05;margin:10px 0 12px;letter-spacing:-.03em}.hero p{line-height:1.75;margin:0;max-width:720px;color:rgba(255,255,255,.9)}.theme-btn{position:absolute;top:18px;right:18px;z-index:2;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:9px 13px;font-weight:800;backdrop-filter:blur(8px)}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.hero-tags span{padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.16);font-size:13px;font-weight:750}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}.stat{padding:18px}.stat b{display:block;font-size:30px;line-height:1}.stat span{display:block;color:var(--muted);font-size:13px;margin-top:7px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.mode{--accent:var(--blue);text-align:left;border:1px solid var(--line);background:linear-gradient(180deg,var(--card),var(--card2));color:var(--text);border-radius:24px;padding:22px;box-shadow:var(--shadow);transition:transform .16s,border-color .16s,box-shadow .16s}.mode:nth-child(2){--accent:var(--violet)}.mode:nth-child(3){--accent:#ea580c}.mode:hover{transform:translateY(-3px);border-color:var(--accent)}.mode:disabled{opacity:.45;cursor:not-allowed;transform:none}.mode .icon{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-size:25px;font-weight:900}.mode h2{margin:14px 0 6px;font-size:21px}.mode p{margin:0;color:var(--muted);line-height:1.65}.mode kbd{float:right}
+kbd{display:inline-grid;place-items:center;min-width:25px;height:25px;padding:0 6px;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;background:var(--card2);color:var(--muted);font:700 12px/1 ui-monospace,monospace}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{min-height:48px;border:0;border-radius:999px;padding:12px 19px;font-weight:850;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 8px 20px rgba(37,99,235,.2)}.btn:hover{filter:brightness(1.06)}.btn.secondary{background:var(--soft);color:var(--pilltext);box-shadow:none}.btn.danger{background:var(--redbg);color:var(--red);border:1px solid color-mix(in srgb,var(--red) 25%,transparent);box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.card{padding:26px;margin-top:16px}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.pill{display:inline-flex;padding:6px 11px;border-radius:999px;background:var(--pill);color:var(--pilltext);font-size:13px;font-weight:850}.pill.multi{background:var(--amberbg);color:var(--amber)}
+.progress{height:11px;background:var(--soft);border-radius:999px;overflow:hidden;margin:16px 0}.bar{height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));width:0;transition:width .25s}.qtitle{font-size:clamp(21px,4.5vw,30px);line-height:1.55;margin:16px 0 20px;overflow-wrap:anywhere;letter-spacing:-.01em}
+.options{display:grid;gap:11px}.option{display:flex;gap:13px;align-items:flex-start;width:100%;min-height:60px;text-align:left;background:var(--card2);color:var(--text);border:2px solid var(--line);border-radius:18px;padding:15px;line-height:1.65;overflow-wrap:anywhere;transition:border-color .14s,background .14s,transform .14s,box-shadow .14s}.option:hover{border-color:#93c5fd;transform:translateY(-1px)}.option.cursor{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,.18)}.option.selected{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card))}.option.correct{border-color:var(--green);background:var(--greenbg)}.option.wrong{border-color:var(--red);background:var(--redbg)}.option:disabled{cursor:default;opacity:1}.letter{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:950}.selected .letter,.cursor .letter{background:var(--blue);color:#fff}.correct .letter{background:var(--green);color:#fff}.wrong .letter{background:var(--red);color:#fff}.option-text{padding-top:4px}
+.feedback{border-radius:18px;padding:17px;line-height:1.78;margin-top:16px}.feedback.ok{background:var(--greenbg);color:color-mix(in srgb,var(--green) 72%,var(--text))}.feedback.no{background:var(--redbg);color:color-mix(in srgb,var(--red) 72%,var(--text))}.feedback h3{margin:0 0 6px}.keyboard-hint{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:16px}.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}.nav .right{display:flex;gap:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;margin-top:16px}.grid button{min-height:46px;border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:13px;padding:10px 4px;font-weight:850}.grid button.current{outline:3px solid rgba(59,130,246,.35);border-color:var(--blue)}.grid button.done{background:var(--pill)}.grid button.bad{background:var(--redbg);color:var(--red)}
+.searchbar{display:grid;grid-template-columns:1fr 190px;gap:10px;margin:16px 0}.searchbar input,.searchbar select{width:100%;min-height:50px;border:1px solid var(--line);border-radius:15px;padding:13px;background:var(--card2);color:var(--text)}details{border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;background:var(--card2)}summary{cursor:pointer;font-weight:850;line-height:1.65}details p,details li{line-height:1.75}.answer{color:var(--green);font-weight:950}.muted{color:var(--muted)}.result{text-align:center}.score{font-size:68px;font-weight:950;margin:8px}.wronglist{text-align:left;line-height:1.8}
+footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:26px;font-size:14px}
+@media(max-width:720px){
+ .wrap{padding:12px 12px calc(28px + env(safe-area-inset-bottom))}.hero{padding:28px 20px;border-radius:26px}.hero h1{padding-right:72px}.theme-btn{top:14px;right:14px;padding:8px 10px;font-size:13px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:15px}.modes{grid-template-columns:1fr;gap:10px}.mode{display:grid;grid-template-columns:50px 1fr;column-gap:14px;align-items:center;padding:17px}.mode .icon{grid-row:1/3}.mode h2{margin:0 0 3px}.mode p{font-size:14px}.mode kbd{display:none}.actions .btn{flex:1 1 100%}.card{padding:19px 16px;border-radius:24px}.searchbar{grid-template-columns:1fr}.qtitle{font-size:21px}.option{min-height:64px;padding:14px;border-radius:17px}.keyboard-hint{display:none}.nav{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:5;align-items:stretch;padding:9px;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:0 14px 35px rgba(15,23,42,.18);backdrop-filter:blur(14px)}.nav>.btn{display:none}.nav .right{display:grid;grid-template-columns:1fr 1fr 1.35fr;width:100%;gap:8px}.nav .btn{min-height:52px;padding:10px 8px}.grid{grid-template-columns:repeat(5,1fr)}.score{font-size:56px}
+}
+@media(max-width:380px){.hero h1{font-size:32px}.stats{grid-template-columns:repeat(2,1fr)}.stat b{font-size:25px}.nav .right{grid-template-columns:.9fr .8fr 1.3fr}.nav .btn{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main class="wrap">
   <section id="home">
     <div class="hero">
+      <button class="theme-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="切換深色或淺色模式">深色模式</button>
       <div class="eyebrow">ITS DATABASE</div>
       <h1>資料庫證照練習</h1>
       <p>69 題完整題庫，附答案解析。考試日期：2026 年 12 月 28 日（星期一）<span id="countdown"></span>。進度與錯題會保存在這台裝置的瀏覽器裡。</p>
+      <div class="hero-tags"><span>手機 / 電腦都能練</span><span>方向鍵快速作答</span><span>錯題自動整理</span></div>
     </div>
     <div class="stats">
       <div class="stat"><b>69</b><span>總題數</span></div>
@@ -38,9 +50,9 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:24px;font
       <div class="stat"><b id="statWrong">0</b><span>錯題本</span></div>
     </div>
     <div class="modes">
-      <button class="mode" onclick="startMode('sequence')"><div class="icon">①</div><h2>順序練習</h2><p>照第 1 到 69 題完整練一輪。</p></button>
-      <button class="mode" onclick="startMode('random')"><div class="icon">⇄</div><h2>隨機練習</h2><p>每次重新洗牌，測自己是不是真的記住。</p></button>
-      <button class="mode" id="wrongMode" onclick="startMode('wrong')"><div class="icon">↺</div><h2>錯題複習</h2><p id="wrongHint">答錯的題目會自動收進來。</p></button>
+      <button class="mode" onclick="startMode('sequence')"><kbd>1</kbd><div class="icon">①</div><h2>順序練習</h2><p>照第 1 到 69 題完整練一輪。</p></button>
+      <button class="mode" onclick="startMode('random')"><kbd>2</kbd><div class="icon">⇄</div><h2>隨機練習</h2><p>每次重新洗牌，測自己是不是真的記住。</p></button>
+      <button class="mode" id="wrongMode" onclick="startMode('wrong')"><kbd>3</kbd><div class="icon">↺</div><h2>錯題複習</h2><p id="wrongHint">答錯的題目會自動收進來。</p></button>
     </div>
     <div class="actions">
       <button class="btn secondary" id="continueBtn" onclick="continueSession()">繼續上一輪</button>
@@ -54,14 +66,15 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:24px;font
     <div class="progress"><div class="bar" id="progressBar"></div></div>
     <h2 class="qtitle" id="questionText"></h2>
     <div class="options" id="options"></div>
-    <div id="feedback"></div>
+    <div id="feedback" aria-live="polite"></div>
+    <div class="keyboard-hint"><span>電腦快捷鍵</span><kbd>↑</kbd><kbd>↓</kbd><span>移動選項</span><kbd>Space</kbd><span>選取</span><kbd>Enter</kbd><span>送出 / 下一題</span><kbd>←</kbd><kbd>→</kbd><span>切換題目</span><kbd>A</kbd>–<kbd>D</kbd><span>快速選答案</span></div>
     <div class="nav">
       <button class="btn secondary" onclick="goHome()">回首頁</button>
       <div class="right">
-        <button class="btn secondary" id="prevBtn" onclick="move(-1)">上一題</button>
+        <button class="btn secondary" id="prevBtn" onclick="move(-1)" title="快捷鍵：←">← 上一題</button>
         <button class="btn secondary" onclick="toggleGrid()">題號</button>
         <button class="btn" id="submitBtn" onclick="submitAnswer()">送出答案</button>
-        <button class="btn hidden" id="nextBtn" onclick="move(1)">下一題</button>
+        <button class="btn hidden" id="nextBtn" onclick="move(1)" title="快捷鍵：→ 或 Enter">下一題 →</button>
       </div>
     </div>
     <div class="grid hidden" id="questionGrid"></div>
@@ -82,6 +95,8 @@ const KEY='its-database-quiz-v1';
 const byId=Object.fromEntries(QUESTIONS.map(q=>[q.id,q]));
 let state=loadState();
 let selected=[];
+let cursor=0;
+let touchStart=null;
 function defaultState(){return{attempts:0,correct:0,wrongIds:[],session:null}}
 function loadState(){try{return Object.assign(defaultState(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return defaultState()}}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));renderStats()}
@@ -114,6 +129,7 @@ function currentQ(){return byId[state.session.ids[state.session.index]]}
 function renderQuestion(){
   const s=state.session,q=currentQ(),saved=s.answers[q.id];
   selected=saved?[...saved.selected]:[];
+  cursor=saved?Math.max(0,q.options.findIndex((_,i)=>saved.selected.includes(String.fromCharCode(65+i)))):0;
   document.getElementById('modePill').textContent=modeName(s.mode);
   document.getElementById('topicPill').textContent=`第 ${q.id} 題 · ${q.topic}`;
   const mp=document.getElementById('multiPill');
@@ -131,16 +147,23 @@ function renderOptions(){
     if(selected.includes(L))cls+=' selected';
     if(saved&&q.answer.includes(L))cls+=' correct';
     if(saved&&selected.includes(L)&&!q.answer.includes(L))cls+=' wrong';
-    return `<button class="${cls}" ${saved?'disabled':''} onclick="toggleOption('${L}')"><span class="letter">${L}</span><span>${esc(opt)}</span></button>`;
+    if(i===cursor)cls+=' cursor';
+    return `<button type="button" class="${cls}" data-option-index="${i}" aria-pressed="${selected.includes(L)}" ${saved?'disabled':''} onmouseenter="setCursor(${i})" onclick="toggleOption('${L}')"><span class="letter">${L}</span><span class="option-text">${esc(opt)}</span></button>`;
   }).join('');
   const submit=document.getElementById('submitBtn'),next=document.getElementById('nextBtn');
   submit.classList.toggle('hidden',!!saved);next.classList.toggle('hidden',!saved);
   submit.disabled=selected.length!==q.answer.length;
   submit.textContent=q.multiple?`送出答案（已選 ${selected.length}/${q.answer.length}）`:'送出答案';
-  next.textContent=state.session.index===state.session.ids.length-1?'看結果':'下一題';
+  next.textContent=state.session.index===state.session.ids.length-1?'看結果':'下一題 →';
+}
+function setCursor(i,scroll=false){
+  const q=currentQ();cursor=Math.max(0,Math.min(q.options.length-1,i));
+  document.querySelectorAll('.option').forEach((el,index)=>el.classList.toggle('cursor',index===cursor));
+  if(scroll){const el=document.querySelector(`[data-option-index="${cursor}"]`);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'})}
 }
 function toggleOption(L){
   const q=currentQ();if(state.session.answers[q.id])return;
+  cursor=L.charCodeAt(0)-65;
   if(q.multiple){selected=selected.includes(L)?selected.filter(x=>x!==L):[...selected,L].slice(-q.answer.length)}
   else selected=[L];
   renderOptions();
@@ -195,6 +218,85 @@ function renderBrowse(){
   document.getElementById('browseList').innerHTML=list.length?list.map(q=>`<details><summary>第 ${q.id} 題 · ${esc(q.topic)}${q.multiple?' · 複選':''}<br>${esc(q.question)}</summary><ol type="A">${q.options.map(o=>`<li>${esc(o)}</li>`).join('')}</ol><p class="answer">正確答案：${letters(q.answer)}</p><p><b>解析：</b>${esc(q.explanation)}</p></details>`).join(''):'<p class="muted">找不到符合的題目。</p>';
 }
 function clearRecords(){if(confirm('確定要清除作答紀錄、錯題本與進度嗎？')){state=defaultState();save();goHome()}}
+
+function applyTheme(theme){
+  document.documentElement.dataset.theme=theme;
+  localStorage.setItem(KEY+'-theme',theme);
+  const btn=document.getElementById('themeBtn');
+  if(btn)btn.textContent=theme==='dark'?'淺色模式':'深色模式';
+}
+function toggleTheme(){applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark')}
+function visibleSection(){return ['home','quiz','result','browse'].find(id=>!document.getElementById(id).classList.contains('hidden'))}
+function nextQuestion(){
+  const s=state.session;if(!s)return;
+  if(s.index===s.ids.length-1){if(s.answers[currentQ().id])finish();return}
+  move(1);
+}
+document.addEventListener('keydown',e=>{
+  const tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='select'||tag==='textarea'){
+    if(e.key==='Escape')e.target.blur();
+    return;
+  }
+  const view=visibleSection(),key=e.key;
+  if(view==='home'){
+    if(key==='1')startMode('sequence');
+    else if(key==='2')startMode('random');
+    else if(key==='3'&&state.wrongIds.length)startMode('wrong');
+    else if(key.toLowerCase()==='b')showBrowse();
+    return;
+  }
+  if(view==='browse'){
+    if(key==='Escape')goHome();
+    else if(key==='/'){e.preventDefault();document.getElementById('searchInput').focus()}
+    return;
+  }
+  if(view==='result'){
+    if(key==='Escape'||key==='Enter')goHome();
+    return;
+  }
+  if(view!=='quiz'||!state.session)return;
+  const q=currentQ(),saved=state.session.answers[q.id];
+  if(key==='ArrowDown'){e.preventDefault();setCursor((cursor+1)%q.options.length,true)}
+  else if(key==='ArrowUp'){e.preventDefault();setCursor((cursor-1+q.options.length)%q.options.length,true)}
+  else if(key==='ArrowLeft'){e.preventDefault();if(state.session.index>0)move(-1)}
+  else if(key==='ArrowRight'){e.preventDefault();nextQuestion()}
+  else if(key==='Home'){e.preventDefault();setCursor(0,true)}
+  else if(key==='End'){e.preventDefault();setCursor(q.options.length-1,true)}
+  else if(key===' '){
+    e.preventDefault();
+    if(saved)nextQuestion();else toggleOption(String.fromCharCode(65+cursor));
+  }
+  else if(key==='Enter'){
+    e.preventDefault();
+    if(saved)nextQuestion();
+    else if(selected.length===q.answer.length)submitAnswer();
+    else toggleOption(String.fromCharCode(65+cursor));
+  }
+  else if(/^[a-dA-D]$/.test(key)&&!saved){
+    const i=key.toUpperCase().charCodeAt(0)-65;
+    if(i<q.options.length)toggleOption(String.fromCharCode(65+i));
+  }
+  else if(/^[1-9]$/.test(key)&&!saved){
+    const i=Number(key)-1;
+    if(i<q.options.length)toggleOption(String.fromCharCode(65+i));
+  }
+  else if(key.toLowerCase()==='g')toggleGrid();
+  else if(key==='Escape')goHome();
+});
+const quizEl=document.getElementById('quiz');
+quizEl.addEventListener('touchstart',e=>{
+  const t=e.changedTouches[0];touchStart={x:t.clientX,y:t.clientY};
+},{passive:true});
+quizEl.addEventListener('touchend',e=>{
+  if(!touchStart||!state.session)return;
+  const t=e.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;
+  touchStart=null;
+  if(Math.abs(dx)<80||Math.abs(dy)>65)return;
+  if(dx<0)nextQuestion();
+  else if(state.session.index>0)move(-1);
+},{passive:true});
+applyTheme(localStorage.getItem(KEY+'-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 renderStats();
 </script>
 </body>
