@@ -41,7 +41,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:26px;font
       <div class="eyebrow">ITS DATABASE</div>
       <h1>資料庫證照練習</h1>
       <p>69 題完整題庫，附答案解析。考試日期：2026 年 12 月 28 日（星期一）<span id="countdown"></span>。進度與錯題會保存在這台裝置的瀏覽器裡。</p>
-      <div class="hero-tags"><span>手機 / 電腦都能練</span><span>方向鍵快速作答</span><span>錯題自動整理</span></div>
+      <div class="hero-tags"><span>手機 / 電腦都能練</span><span>選項隨機排列</span><span>方向鍵快速作答</span><span>錯題自動整理</span></div>
     </div>
     <div class="stats">
       <div class="stat"><b>69</b><span>總題數</span></div>
@@ -95,7 +95,7 @@ const KEY='its-database-quiz-v1';
 const byId=Object.fromEntries(QUESTIONS.map(q=>[q.id,q]));
 let state=loadState();
 let selected=[];
-let cursor=0;
+let cursor=-1;
 let touchStart=null;
 function defaultState(){return{attempts:0,correct:0,wrongIds:[],session:null}}
 function loadState(){try{return Object.assign(defaultState(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return defaultState()}}
@@ -121,15 +121,32 @@ function startMode(mode){
   if(mode==='random')ids=shuffle(ids);
   if(mode==='wrong')ids=[...state.wrongIds];
   if(!ids.length)return;
-  state.session={mode,ids,index:0,answers:{},completed:false};
+  state.session={mode,ids,index:0,answers:{},completed:false,optionOrders:Object.fromEntries(ids.map(id=>[id,shuffle(byId[id].options.map((_,i)=>i))]))};
   save();renderQuestion();show('quiz');
 }
 function continueSession(){if(state.session){renderQuestion();show('quiz')}}
 function currentQ(){return byId[state.session.ids[state.session.index]]}
+function ensureOptionOrders(){
+  const s=state.session;if(!s)return;
+  if(!s.optionOrders)s.optionOrders={};
+  let changed=false;
+  s.ids.forEach(id=>{
+    const q=byId[id],order=s.optionOrders[id];
+    if(!Array.isArray(order)||order.length!==q.options.length||new Set(order).size!==q.options.length){
+      s.optionOrders[id]=s.answers[id]?q.options.map((_,i)=>i):shuffle(q.options.map((_,i)=>i));
+      changed=true;
+    }
+  });
+  if(changed)save();
+}
+function optionOrder(q){ensureOptionOrders();return state.session.optionOrders[q.id]}
+function displayAnswerLetters(q){
+  return optionOrder(q).map((originalIndex,displayIndex)=>q.answer.includes(String.fromCharCode(65+originalIndex))?String.fromCharCode(65+displayIndex):null).filter(Boolean);
+}
 function renderQuestion(){
   const s=state.session,q=currentQ(),saved=s.answers[q.id];
   selected=saved?[...saved.selected]:[];
-  cursor=saved?Math.max(0,q.options.findIndex((_,i)=>saved.selected.includes(String.fromCharCode(65+i)))):0;
+  cursor=-1;
   document.getElementById('modePill').textContent=modeName(s.mode);
   document.getElementById('topicPill').textContent=`第 ${q.id} 題 · ${q.topic}`;
   const mp=document.getElementById('multiPill');
@@ -142,11 +159,12 @@ function renderQuestion(){
 }
 function renderOptions(){
   const q=currentQ(),saved=state.session.answers[q.id];
-  document.getElementById('options').innerHTML=q.options.map((opt,i)=>{
-    const L=String.fromCharCode(65+i);let cls='option';
+  const correctLetters=displayAnswerLetters(q);
+  document.getElementById('options').innerHTML=optionOrder(q).map((originalIndex,i)=>{
+    const L=String.fromCharCode(65+i),opt=q.options[originalIndex];let cls='option';
     if(selected.includes(L))cls+=' selected';
-    if(saved&&q.answer.includes(L))cls+=' correct';
-    if(saved&&selected.includes(L)&&!q.answer.includes(L))cls+=' wrong';
+    if(saved&&correctLetters.includes(L))cls+=' correct';
+    if(saved&&selected.includes(L)&&!correctLetters.includes(L))cls+=' wrong';
     if(i===cursor)cls+=' cursor';
     return `<button type="button" class="${cls}" data-option-index="${i}" aria-pressed="${selected.includes(L)}" ${saved?'disabled':''} onmouseenter="setCursor(${i})" onclick="toggleOption('${L}')"><span class="letter">${L}</span><span class="option-text">${esc(opt)}</span></button>`;
   }).join('');
@@ -157,7 +175,7 @@ function renderOptions(){
   next.textContent=state.session.index===state.session.ids.length-1?'看結果':'下一題 →';
 }
 function setCursor(i,scroll=false){
-  const q=currentQ();cursor=Math.max(0,Math.min(q.options.length-1,i));
+  const q=currentQ();cursor=i<0?-1:Math.max(0,Math.min(q.options.length-1,i));
   document.querySelectorAll('.option').forEach((el,index)=>el.classList.toggle('cursor',index===cursor));
   if(scroll){const el=document.querySelector(`[data-option-index="${cursor}"]`);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'})}
 }
@@ -171,7 +189,7 @@ function toggleOption(L){
 function same(a,b){return [...a].sort().join()=== [...b].sort().join()}
 function submitAnswer(){
   const s=state.session,q=currentQ();if(selected.length!==q.answer.length||s.answers[q.id])return;
-  const ok=same(selected,q.answer);
+  const ok=same(selected,displayAnswerLetters(q));
   s.answers[q.id]={selected:[...selected],correct:ok};
   state.attempts++;if(ok)state.correct++;
   if(!ok&&!state.wrongIds.includes(q.id))state.wrongIds.push(q.id);
@@ -181,7 +199,7 @@ function submitAnswer(){
 function renderFeedback(){
   const q=currentQ(),saved=state.session.answers[q.id],box=document.getElementById('feedback');
   if(!saved){box.innerHTML='';return}
-  box.innerHTML=`<div class="feedback ${saved.correct?'ok':'no'}"><h3>${saved.correct?'✓ 答對了':'✗ 答錯了'}</h3><div>你的答案：<b>${letters(saved.selected)}</b>　正確答案：<b>${letters(q.answer)}</b></div><p style="margin:8px 0 0"><b>解析：</b>${esc(q.explanation)}</p>${!saved.correct?'<p style="margin:8px 0 0">已加入錯題本。</p>':state.session.mode==='wrong'?'<p style="margin:8px 0 0">已移出錯題本。</p>':''}</div>`;
+  box.innerHTML=`<div class="feedback ${saved.correct?'ok':'no'}"><h3>${saved.correct?'✓ 答對了':'✗ 答錯了'}</h3><div>你的答案：<b>${letters(saved.selected)}</b>　正確答案：<b>${letters(displayAnswerLetters(q))}</b></div><p style="margin:8px 0 0"><b>解析：</b>${esc(q.explanation)}</p>${!saved.correct?'<p style="margin:8px 0 0">已加入錯題本。</p>':state.session.mode==='wrong'?'<p style="margin:8px 0 0">已移出錯題本。</p>':''}</div>`;
 }
 function move(delta){
   const s=state.session;
@@ -257,20 +275,20 @@ document.addEventListener('keydown',e=>{
   }
   if(view!=='quiz'||!state.session)return;
   const q=currentQ(),saved=state.session.answers[q.id];
-  if(key==='ArrowDown'){e.preventDefault();setCursor((cursor+1)%q.options.length,true)}
-  else if(key==='ArrowUp'){e.preventDefault();setCursor((cursor-1+q.options.length)%q.options.length,true)}
+  if(key==='ArrowDown'){e.preventDefault();setCursor(cursor<0?0:(cursor+1)%q.options.length,true)}
+  else if(key==='ArrowUp'){e.preventDefault();setCursor(cursor<0?q.options.length-1:(cursor-1+q.options.length)%q.options.length,true)}
   else if(key==='ArrowLeft'){e.preventDefault();if(state.session.index>0)move(-1)}
   else if(key==='ArrowRight'){e.preventDefault();nextQuestion()}
   else if(key==='Home'){e.preventDefault();setCursor(0,true)}
   else if(key==='End'){e.preventDefault();setCursor(q.options.length-1,true)}
   else if(key===' '){
     e.preventDefault();
-    if(saved)nextQuestion();else toggleOption(String.fromCharCode(65+cursor));
+    if(saved)nextQuestion();else if(cursor>=0)toggleOption(String.fromCharCode(65+cursor));
   }
   else if(key==='Enter'){
     e.preventDefault();
     if(saved)nextQuestion();
-    else{
+    else if(cursor>=0){
       const L=String.fromCharCode(65+cursor);
       if(!q.multiple)selected=[L];
       else if(!selected.includes(L))selected=[...selected,L].slice(-q.answer.length);
