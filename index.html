@@ -56,6 +56,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:26px;font
     </div>
     <div class="actions">
       <button class="btn secondary" id="continueBtn" onclick="continueSession()">繼續上一輪</button>
+      <button class="btn secondary hidden" id="replayBtn" onclick="replaySession()">重練上一輪</button>
       <button class="btn secondary" onclick="showBrowse()">全部題目／解析瀏覽</button>
       <button class="btn danger" onclick="clearRecords()">清除紀錄</button>
     </div>
@@ -111,6 +112,8 @@ function renderStats(){
   document.getElementById('wrongHint').textContent=state.wrongIds.length?`目前有 ${state.wrongIds.length} 題，答對後自動移出。`:'目前沒有錯題，先練一輪吧。';
   const c=document.getElementById('continueBtn');
   if(state.session&&!state.session.completed){c.classList.remove('hidden');c.textContent=`繼續上一輪（${modeName(state.session.mode)}，已答 ${Object.keys(state.session.answers).length}/${state.session.ids.length}）`}else c.classList.add('hidden');
+  const r=document.getElementById('replayBtn');
+  if(r){if(state.session&&state.session.completed&&state.session.ids.length){r.classList.remove('hidden');r.textContent=`重練上一輪（${modeName(state.session.mode)}，${state.session.ids.length} 題）`}else r.classList.add('hidden')}
   const days=Math.ceil((new Date('2026-12-28T00:00:00+08:00')-new Date())/86400000);
   document.getElementById('countdown').textContent=days>0?`，還有 ${days} 天`:days===0?'，就是今天':'';
 }
