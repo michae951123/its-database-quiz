@@ -18,10 +18,10 @@ button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,inpu
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}.stat{padding:18px}.stat b{display:block;font-size:30px;line-height:1}.stat span{display:block;color:var(--muted);font-size:13px;margin-top:7px}
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.mode{--accent:var(--blue);text-align:left;border:1px solid var(--line);background:linear-gradient(180deg,var(--card),var(--card2));color:var(--text);border-radius:24px;padding:22px;box-shadow:var(--shadow);transition:transform .16s,border-color .16s,box-shadow .16s}.mode:nth-child(2){--accent:var(--violet)}.mode:nth-child(3){--accent:#ea580c}.mode:hover{transform:translateY(-3px);border-color:var(--accent)}.mode:disabled{opacity:.45;cursor:not-allowed;transform:none}.mode .icon{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-size:25px;font-weight:900}.mode h2{margin:14px 0 6px;font-size:21px}.mode p{margin:0;color:var(--muted);line-height:1.65}.mode kbd{float:right}
 kbd{display:inline-grid;place-items:center;min-width:25px;height:25px;padding:0 6px;border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;background:var(--card2);color:var(--muted);font:700 12px/1 ui-monospace,monospace}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{min-height:48px;border:0;border-radius:999px;padding:12px 19px;font-weight:850;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 8px 20px rgba(37,99,235,.2)}.btn:hover{filter:brightness(1.06)}.btn.secondary{background:var(--soft);color:var(--pilltext);box-shadow:none}.btn.danger{background:var(--redbg);color:var(--red);border:1px solid color-mix(in srgb,var(--red) 25%,transparent);box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.rangebar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:16px 18px;margin-top:14px}.rangebar strong{display:block;font-size:17px}.rangebar span{color:var(--muted);font-size:14px}.range-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.range-controls label{display:flex;align-items:center;gap:6px;font-weight:800}.range-controls input{width:74px;min-height:48px;border:1px solid var(--line);border-radius:13px;padding:10px;background:var(--card2);color:var(--text);text-align:center;font-weight:850}.range-hint{width:100%;margin:0;color:var(--red);font-size:14px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{min-height:48px;border:0;border-radius:999px;padding:12px 19px;font-weight:850;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 8px 20px rgba(37,99,235,.2)}.btn:hover{filter:brightness(1.06)}.btn.secondary{background:var(--soft);color:var(--pilltext);box-shadow:none}.btn.danger{background:var(--redbg);color:var(--red);border:1px solid color-mix(in srgb,var(--red) 25%,transparent);box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .card{padding:26px;margin-top:16px}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.pill{display:inline-flex;padding:6px 11px;border-radius:999px;background:var(--pill);color:var(--pilltext);font-size:13px;font-weight:850}.pill.multi{background:var(--amberbg);color:var(--amber)}
 .progress{height:11px;background:var(--soft);border-radius:999px;overflow:hidden;margin:16px 0}.bar{height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));width:0;transition:width .25s}.qtitle{font-size:clamp(21px,4.5vw,30px);line-height:1.55;margin:16px 0 20px;overflow-wrap:anywhere;letter-spacing:-.01em}
-.options{display:grid;gap:11px}.option{display:flex;gap:13px;align-items:flex-start;width:100%;min-height:60px;text-align:left;background:var(--card2);color:var(--text);border:2px solid var(--line);border-radius:18px;padding:15px;line-height:1.65;overflow-wrap:anywhere;transition:border-color .14s,background .14s,transform .14s,box-shadow .14s}.option:hover{border-color:#93c5fd;transform:translateY(-1px)}.option.cursor{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,.18)}.option.selected{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card))}.option.correct{border-color:var(--green);background:var(--greenbg)}.option.wrong{border-color:var(--red);background:var(--redbg)}.option:disabled{cursor:default;opacity:1}.letter{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:950}.selected .letter,.cursor .letter{background:var(--blue);color:#fff}.correct .letter{background:var(--green);color:#fff}.wrong .letter{background:var(--red);color:#fff}.option-text{padding-top:4px}
+.options{display:grid;gap:11px}.option-row{display:grid;grid-template-columns:1fr 46px;gap:8px;align-items:stretch}.eliminate-btn{border:2px solid var(--line);border-radius:18px;background:var(--card2);color:var(--muted);font-size:19px;font-weight:900;transition:border-color .14s,color .14s,background .14s}.eliminate-btn:hover{border-color:var(--red);color:var(--red)}.eliminate-btn.on{background:var(--redbg);border-color:var(--red);color:var(--red)}.eliminate-btn:disabled{opacity:.35;cursor:default}.option.eliminated{opacity:.45;background:var(--soft)}.option.eliminated .option-text{text-decoration:line-through;text-decoration-thickness:2px}.option.eliminated .letter{background:var(--muted);color:#fff}.eliminate-hint{color:var(--muted);font-size:13px;margin-top:10px}.option{display:flex;gap:13px;align-items:flex-start;width:100%;min-height:60px;text-align:left;background:var(--card2);color:var(--text);border:2px solid var(--line);border-radius:18px;padding:15px;line-height:1.65;overflow-wrap:anywhere;transition:border-color .14s,background .14s,transform .14s,box-shadow .14s}.option:hover{border-color:#93c5fd;transform:translateY(-1px)}.option.cursor{border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,.18)}.option.selected{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card))}.option.correct{border-color:var(--green);background:var(--greenbg)}.option.wrong{border-color:var(--red);background:var(--redbg)}.option:disabled{cursor:default;opacity:1}.letter{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:950}.selected .letter,.cursor .letter{background:var(--blue);color:#fff}.correct .letter{background:var(--green);color:#fff}.wrong .letter{background:var(--red);color:#fff}.option-text{padding-top:4px}
 .feedback{border-radius:18px;padding:17px;line-height:1.78;margin-top:16px}.feedback.ok{background:var(--greenbg);color:color-mix(in srgb,var(--green) 72%,var(--text))}.feedback.no{background:var(--redbg);color:color-mix(in srgb,var(--red) 72%,var(--text))}.feedback h3{margin:0 0 6px}.keyboard-hint{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:16px}.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}.nav .right{display:flex;gap:10px;flex-wrap:wrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;margin-top:16px}.grid button{min-height:46px;border:1px solid var(--line);background:var(--card2);color:var(--text);border-radius:13px;padding:10px 4px;font-weight:850}.grid button.current{outline:3px solid rgba(59,130,246,.35);border-color:var(--blue)}.grid button.done{background:var(--pill)}.grid button.bad{background:var(--redbg);color:var(--red)}
 .searchbar{display:grid;grid-template-columns:1fr 190px;gap:10px;margin:16px 0}.searchbar input,.searchbar select{width:100%;min-height:50px;border:1px solid var(--line);border-radius:15px;padding:13px;background:var(--card2);color:var(--text)}details{border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;background:var(--card2)}summary{cursor:pointer;font-weight:850;line-height:1.65}details p,details li{line-height:1.75}.answer{color:var(--green);font-weight:950}.muted{color:var(--muted)}.result{text-align:center}.score{font-size:68px;font-weight:950;margin:8px}.wronglist{text-align:left;line-height:1.8}
@@ -30,7 +30,7 @@ kbd{display:inline-grid;place-items:center;min-width:25px;height:25px;padding:0 
 .analysis-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.analysis-grid .stat{box-shadow:none}.topic-row{display:grid;grid-template-columns:minmax(120px,1fr) 2fr 64px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.topic-row:last-child{border-bottom:0}.meter{height:10px;border-radius:999px;background:var(--soft);overflow:hidden}.meter i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--blue))}.weak-item{display:flex;justify-content:space-between;gap:14px;align-items:center;border:1px solid var(--line);background:var(--card2);border-radius:17px;padding:15px;margin:10px 0}.weak-item p{margin:5px 0 0;color:var(--muted);line-height:1.6}.badge{display:inline-flex;padding:4px 9px;border-radius:999px;background:var(--amberbg);color:var(--amber);font-size:12px;font-weight:850}.analysis-section{margin-top:24px}.analysis-section h3{margin:0 0 8px;font-size:20px}.plan{background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 12%,var(--card)),color-mix(in srgb,var(--violet) 12%,var(--card)));border:1px solid var(--line);border-radius:19px;padding:18px;line-height:1.75}
 footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:26px;font-size:14px}
 @media(max-width:720px){
- .wrap{padding:12px 12px calc(28px + env(safe-area-inset-bottom))}.hero{padding:28px 20px;border-radius:26px}.hero h1{padding-right:72px}.theme-btn{top:14px;right:14px;padding:8px 10px;font-size:13px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:15px}.modes{grid-template-columns:1fr;gap:10px}.mode{display:grid;grid-template-columns:50px 1fr;column-gap:14px;align-items:center;padding:17px}.mode .icon{grid-row:1/3}.mode h2{margin:0 0 3px}.mode p{font-size:14px}.mode kbd{display:none}.actions .btn{flex:1 1 100%}.card{padding:19px 16px;border-radius:24px}.searchbar{grid-template-columns:1fr}.qtitle{font-size:21px}.option{min-height:64px;padding:14px;border-radius:17px}.keyboard-hint{display:none}.nav{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:5;align-items:stretch;padding:9px;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:0 14px 35px rgba(15,23,42,.18);backdrop-filter:blur(14px)}.nav>.btn{display:none}.nav .right{display:grid;grid-template-columns:1fr 1fr 1.35fr;width:100%;gap:8px}.nav .btn{min-height:52px;padding:10px 8px}.grid{grid-template-columns:repeat(5,1fr)}.score{font-size:56px}.accountbar{align-items:stretch}.account-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.account-actions .btn{width:100%}.analysis-grid{grid-template-columns:repeat(2,1fr)}.topic-row{grid-template-columns:1fr 54px}.topic-row .meter{grid-column:1/3;order:3}.weak-item{align-items:flex-start;flex-direction:column}.weak-item .btn{width:100%}
+ .wrap{padding:12px 12px calc(28px + env(safe-area-inset-bottom))}.hero{padding:28px 20px;border-radius:26px}.hero h1{padding-right:72px}.theme-btn{top:14px;right:14px;padding:8px 10px;font-size:13px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:15px}.modes{grid-template-columns:1fr;gap:10px}.mode{display:grid;grid-template-columns:50px 1fr;column-gap:14px;align-items:center;padding:17px}.mode .icon{grid-row:1/3}.mode h2{margin:0 0 3px}.mode p{font-size:14px}.mode kbd{display:none}.actions .btn{flex:1 1 100%}.card{padding:19px 16px;border-radius:24px}.searchbar{grid-template-columns:1fr}.qtitle{font-size:21px}.option{min-height:64px;padding:14px;border-radius:17px}.keyboard-hint{display:none}.nav{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:5;align-items:stretch;padding:9px;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:0 14px 35px rgba(15,23,42,.18);backdrop-filter:blur(14px)}.nav>.btn{display:none}.nav .right{display:grid;grid-template-columns:1fr 1fr 1.35fr;width:100%;gap:8px}.nav .btn{min-height:52px;padding:10px 8px}.grid{grid-template-columns:repeat(5,1fr)}.score{font-size:56px}.rangebar{align-items:stretch}.range-controls{display:grid;grid-template-columns:1fr auto 1fr;width:100%}.range-controls label{justify-content:center}.range-controls input{width:64px}.range-controls .btn{grid-column:1/4;width:100%}.accountbar{align-items:stretch}.account-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}.account-actions .btn{width:100%}.analysis-grid{grid-template-columns:repeat(2,1fr)}.topic-row{grid-template-columns:1fr 54px}.topic-row .meter{grid-column:1/3;order:3}.weak-item{align-items:flex-start;flex-direction:column}.weak-item .btn{width:100%}
 }
 @media(max-width:380px){.hero h1{font-size:32px}.stats{grid-template-columns:repeat(2,1fr)}.stat b{font-size:25px}.nav .right{grid-template-columns:.9fr .8fr 1.3fr}.nav .btn{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
@@ -65,6 +65,16 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:26px;font
       <button class="mode" onclick="startMode('random')"><kbd>2</kbd><div class="icon">⇄</div><h2>隨機練習</h2><p>每次重新洗牌，測自己是不是真的記住。</p></button>
       <button class="mode" id="wrongMode" onclick="startMode('wrong')"><kbd>3</kbd><div class="icon">↺</div><h2>錯題複習</h2><p id="wrongHint">答錯的題目會自動收進來。</p></button>
     </div>
+    <div class="rangebar">
+      <div><strong>自訂範圍</strong><span>想練哪一段自己選，例如第 1–10 題，或第 25–30 題。</span></div>
+      <div class="range-controls">
+        <label>第 <input id="rangeStart" type="number" min="1" max="69" value="1" inputmode="numeric" onkeydown="if(event.key==='Enter')startRange()"> 題</label>
+        <span>到</span>
+        <label>第 <input id="rangeEnd" type="number" min="1" max="69" value="10" inputmode="numeric" onkeydown="if(event.key==='Enter')startRange()"> 題</label>
+        <button class="btn" onclick="startRange()">開始練習</button>
+      </div>
+      <p class="range-hint hidden" id="rangeHint"></p>
+    </div>
     <div class="actions">
       <button class="btn secondary" id="continueBtn" onclick="continueSession()">繼續上一輪</button>
       <button class="btn secondary hidden" id="replayBtn" onclick="replaySession()">重練上一輪</button>
@@ -78,8 +88,9 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:26px;font
     <div class="progress"><div class="bar" id="progressBar"></div></div>
     <h2 class="qtitle" id="questionText"></h2>
     <div class="options" id="options"></div>
+    <div class="eliminate-hint">點選項右邊的 ✕ 可以先劃掉不要的選項，再點一次就還原。</div>
     <div id="feedback" aria-live="polite"></div>
-    <div class="keyboard-hint"><span>電腦快捷鍵</span><kbd>↑</kbd><kbd>↓</kbd><span>移動選項</span><kbd>Space</kbd><span>選取</span><kbd>Enter</kbd><span>直接送出 / 下一題</span><kbd>←</kbd><kbd>→</kbd><span>切換題目</span><kbd>A</kbd>–<kbd>D</kbd><span>快速選答案</span></div>
+    <div class="keyboard-hint"><span>電腦快捷鍵</span><kbd>↑</kbd><kbd>↓</kbd><span>移動選項</span><kbd>Space</kbd><span>選取</span><kbd>Enter</kbd><span>直接送出 / 下一題</span><kbd>←</kbd><kbd>→</kbd><span>切換題目</span><kbd>A</kbd>–<kbd>D</kbd><span>快速選答案</span><kbd>X</kbd><span>刪除 / 還原選項</span></div>
     <div class="nav">
       <button class="btn secondary" onclick="goHome()">回首頁</button>
       <div class="right">
@@ -161,26 +172,39 @@ function renderStats(){
   const days=Math.ceil((new Date('2026-12-28T00:00:00+08:00')-new Date())/86400000);
   document.getElementById('countdown').textContent=days>0?`，還有 ${days} 天`:days===0?'，就是今天':'';
 }
-function modeName(m){return{sequence:'順序練習',random:'隨機練習',wrong:'錯題複習',weak:'弱點加強'}[m]||m}
+function modeName(m){return{sequence:'順序練習',random:'隨機練習',wrong:'錯題複習',weak:'弱點加強',range:'自訂範圍'}[m]||m}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function startMode(mode){
   let ids=QUESTIONS.map(q=>q.id);
   if(mode==='random')ids=shuffle(ids);
   if(mode==='wrong')ids=[...state.wrongIds];
   if(!ids.length)return;
-  state.session={mode,ids,index:0,answers:{},completed:false,optionOrders:Object.fromEntries(ids.map(id=>[id,shuffle(byId[id].options.map((_,i)=>i))]))};
+  state.session={mode,ids,index:0,answers:{},eliminated:{},completed:false,optionOrders:Object.fromEntries(ids.map(id=>[id,shuffle(byId[id].options.map((_,i)=>i))]))};
   save();renderQuestion();show('quiz');
 }
 function continueSession(){if(state.session){renderQuestion();show('quiz')}}
 function replaySession(){
   const old=state.session;if(!old||!old.ids.length)return;
   const ids=[...old.ids];
-  state.session={mode:old.mode,ids,index:0,answers:{},completed:false,optionOrders:Object.fromEntries(ids.map(id=>[id,shuffle(byId[id].options.map((_,i)=>i))]))};
+  state.session={mode:old.mode,range:old.range,ids,index:0,answers:{},eliminated:{},completed:false,optionOrders:Object.fromEntries(ids.map(id=>[id,shuffle(byId[id].options.map((_,i)=>i))]))};
   save();renderQuestion();show('quiz');
 }
 function startCustom(ids,mode='weak'){
   ids=[...new Set(ids)].filter(id=>byId[id]);if(!ids.length)return;
-  state.session={mode,ids,index:0,answers:{},completed:false,optionOrders:Object.fromEntries(ids.map(id=>[id,shuffle(byId[id].options.map((_,i)=>i))]))};
+  state.session={mode,ids,index:0,answers:{},eliminated:{},completed:false,optionOrders:Object.fromEntries(ids.map(id=>[id,shuffle(byId[id].options.map((_,i)=>i))]))};
+  save();renderQuestion();show('quiz');
+}
+function startRange(){
+  const startEl=document.getElementById('rangeStart'),endEl=document.getElementById('rangeEnd'),hint=document.getElementById('rangeHint');
+  let start=parseInt(startEl.value,10),end=parseInt(endEl.value,10);
+  if(!Number.isFinite(start)||!Number.isFinite(end)||start<1||start>69||end<1||end>69){
+    hint.textContent='題號請填 1 到 69 之間的數字。';hint.classList.remove('hidden');return;
+  }
+  hint.classList.add('hidden');
+  if(start>end)[start,end]=[end,start];
+  startEl.value=start;endEl.value=end;
+  const ids=[];for(let id=start;id<=end;id++)ids.push(id);
+  state.session={mode:'range',range:[start,end],ids,index:0,answers:{},eliminated:{},completed:false,optionOrders:Object.fromEntries(ids.map(id=>[id,shuffle(byId[id].options.map((_,i)=>i))]))};
   save();renderQuestion();show('quiz');
 }
 function currentQ(){return byId[state.session.ids[state.session.index]]}
@@ -205,7 +229,7 @@ function renderQuestion(){
   const s=state.session,q=currentQ(),saved=s.answers[q.id];
   selected=saved?[...saved.selected]:[];
   cursor=-1;
-  document.getElementById('modePill').textContent=modeName(s.mode);
+  document.getElementById('modePill').textContent=s.mode==='range'&&s.range?`自訂範圍 ${s.range[0]}–${s.range[1]} 題`:modeName(s.mode);
   document.getElementById('topicPill').textContent=`第 ${q.id} 題 · ${q.topic}`;
   const mp=document.getElementById('multiPill');
   mp.classList.toggle('hidden',!q.multiple);mp.textContent=q.multiple?`複選，請選 ${q.answer.length} 個`:'';
@@ -215,16 +239,22 @@ function renderQuestion(){
   document.getElementById('prevBtn').disabled=s.index===0;
   renderOptions();renderFeedback();renderGrid();
 }
+function eliminatedLetters(q){
+  const s=state.session;if(!s.eliminated)s.eliminated={};
+  return s.eliminated[q.id]||[];
+}
 function renderOptions(){
   const q=currentQ(),saved=state.session.answers[q.id];
-  const correctLetters=displayAnswerLetters(q);
+  const correctLetters=displayAnswerLetters(q),eliminated=eliminatedLetters(q);
   document.getElementById('options').innerHTML=optionOrder(q).map((originalIndex,i)=>{
     const L=String.fromCharCode(65+i),opt=q.options[originalIndex];let cls='option';
+    const isEliminated=eliminated.includes(L);
     if(selected.includes(L))cls+=' selected';
+    if(isEliminated)cls+=' eliminated';
     if(saved&&correctLetters.includes(L))cls+=' correct';
     if(saved&&selected.includes(L)&&!correctLetters.includes(L))cls+=' wrong';
     if(i===cursor)cls+=' cursor';
-    return `<button type="button" class="${cls}" data-option-index="${i}" aria-pressed="${selected.includes(L)}" ${saved?'disabled':''} onmouseenter="setCursor(${i})" onclick="toggleOption('${L}')"><span class="letter">${L}</span><span class="option-text">${esc(opt)}</span></button>`;
+    return `<div class="option-row"><button type="button" class="${cls}" data-option-index="${i}" aria-pressed="${selected.includes(L)}" ${saved?'disabled':''} onmouseenter="setCursor(${i})" onclick="toggleOption('${L}')"><span class="letter">${L}</span><span class="option-text">${esc(opt)}</span></button><button type="button" class="eliminate-btn${isEliminated?' on':''}" aria-pressed="${isEliminated}" aria-label="${isEliminated?'還原':'刪除'}選項 ${L}" title="${isEliminated?'還原這個選項':'劃掉這個選項'}" ${saved?'disabled':''} onclick="toggleEliminate(event,'${L}')">${isEliminated?'↩':'✕'}</button></div>`;
   }).join('');
   const submit=document.getElementById('submitBtn'),next=document.getElementById('nextBtn');
   submit.classList.toggle('hidden',!!saved);next.classList.toggle('hidden',!saved);
@@ -237,9 +267,20 @@ function setCursor(i,scroll=false){
   document.querySelectorAll('.option').forEach((el,index)=>el.classList.toggle('cursor',index===cursor));
   if(scroll){const el=document.querySelector(`[data-option-index="${cursor}"]`);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'})}
 }
+function toggleEliminate(event,L){
+  if(event)event.stopPropagation();
+  const q=currentQ(),s=state.session;if(s.answers[q.id])return;
+  if(!s.eliminated)s.eliminated={};
+  const list=s.eliminated[q.id]||[];
+  if(list.includes(L))s.eliminated[q.id]=list.filter(x=>x!==L);
+  else{s.eliminated[q.id]=[...list,L];selected=selected.filter(x=>x!==L)}
+  cursor=L.charCodeAt(0)-65;
+  save();renderOptions();
+}
 function toggleOption(L){
   const q=currentQ();if(state.session.answers[q.id])return;
   cursor=L.charCodeAt(0)-65;
+  if(eliminatedLetters(q).includes(L)){toggleEliminate(null,L);return}
   if(q.multiple){selected=selected.includes(L)?selected.filter(x=>x!==L):[...selected,L].slice(-q.answer.length)}
   else selected=[L];
   renderOptions();
@@ -532,6 +573,7 @@ document.addEventListener('keydown',e=>{
     if(saved)nextQuestion();
     else if(cursor>=0){
       const L=String.fromCharCode(65+cursor);
+      if(eliminatedLetters(q).includes(L)){toggleEliminate(null,L);return}
       if(!q.multiple)selected=[L];
       else if(!selected.includes(L))selected=[...selected,L].slice(-q.answer.length);
       renderOptions();
@@ -546,6 +588,7 @@ document.addEventListener('keydown',e=>{
     const i=Number(key)-1;
     if(i<q.options.length)toggleOption(String.fromCharCode(65+i));
   }
+  else if(key.toLowerCase()==='x'&&!saved&&cursor>=0)toggleEliminate(null,String.fromCharCode(65+cursor));
   else if(key.toLowerCase()==='g')toggleGrid();
   else if(key==='Escape')goHome();
 });
