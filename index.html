@@ -43,7 +43,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:26px;font
       <button class="theme-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="切換深色或淺色模式">深色模式</button>
       <div class="eyebrow">ITS DATABASE</div>
       <h1>資料庫證照練習</h1>
-      <p>69 題完整題庫，附答案解析。考試日期：2026 年 12 月 28 日（星期一）<span id="countdown"></span>。登入後進度與錯題會同步到雲端，手機和電腦都能接著練。</p>
+      <p>69 題完整題庫，附答案解析，本梯次考試已結束，題庫仍可複習。登入後進度與錯題會同步到雲端，手機和電腦都能接著練。</p>
       <div class="hero-tags"><span>手機 / 電腦都能練</span><span>選項隨機排列</span><span>方向鍵快速作答</span><span>錯題自動整理</span><span>雲端同步</span><span>弱點分析</span></div>
     </div>
     <div class="accountbar">
@@ -94,7 +94,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:26px;font
     <div class="options" id="options"></div>
     <div class="eliminate-hint">點選項右邊的 ✕ 可以先劃掉不要的選項，再點一次就還原。</div>
     <div id="feedback" aria-live="polite"></div>
-    <div class="keyboard-hint"><span>電腦快捷鍵</span><kbd>↑</kbd><kbd>↓</kbd><span>移動選項</span><kbd>Space</kbd><span>選取</span><kbd>Enter</kbd><span>直接送出 / 下一題</span><kbd>←</kbd><kbd>→</kbd><span>切換題目</span><kbd>A</kbd>–<kbd>D</kbd><span>快速選答案</span><kbd>X</kbd><span>刪除 / 還原選項</span></div>
+    <div class="keyboard-hint"><span>電腦快捷鍵</span><kbd>↑</kbd><kbd>↓</kbd><span>移動選項</span><kbd>Space</kbd><span>選取</span><kbd>Enter</kbd><span>直接送出 / 下一題</span><kbd>←</kbd><kbd>→</kbd><span>切換題目</span><kbd>A</kbd>–<kbd id="lastLetterHint">D</kbd><span>快速選答案</span><kbd>X</kbd><span>刪除 / 還原選項</span></div>
     <div class="nav">
       <button class="btn secondary" onclick="goHome()">回首頁</button>
       <div class="right">
@@ -173,8 +173,6 @@ function renderStats(){
   if(state.session&&!state.session.completed){c.classList.remove('hidden');c.textContent=`繼續上一輪（${modeName(state.session.mode)}，已答 ${Object.keys(state.session.answers).length}/${state.session.ids.length}）`}else c.classList.add('hidden');
   const r=document.getElementById('replayBtn');
   if(r){if(state.session&&state.session.completed&&state.session.ids.length){r.classList.remove('hidden');r.textContent=`重練上一輪（${modeName(state.session.mode)}，${state.session.ids.length} 題）`}else r.classList.add('hidden')}
-  const days=Math.ceil((new Date('2026-12-28T00:00:00+08:00')-new Date())/86400000);
-  document.getElementById('countdown').textContent=days>0?`，還有 ${days} 天`:days===0?'，就是今天':'';
 }
 function modeName(m){return{sequence:'順序練習',random:'隨機練習',wrong:'錯題複習',weak:'弱點加強',range:'自訂範圍'}[m]||m}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -247,6 +245,7 @@ function renderQuestion(){
   document.getElementById('progressText').textContent=`${s.index+1} / ${s.ids.length}`;
   document.getElementById('progressBar').style.width=((s.index+1)/s.ids.length*100)+'%';
   document.getElementById('questionText').textContent=q.question;
+  document.getElementById('lastLetterHint').textContent=String.fromCharCode(64+q.options.length);
   document.getElementById('prevBtn').disabled=s.index===0;
   renderOptions();renderFeedback();renderGrid();
 }
@@ -497,7 +496,7 @@ function analysisData(){
   const recent=history.slice(-20),recentRate=recent.length?Math.round(recent.filter(r=>r.correct).length/recent.length*100):0;
   const readiness=history.length?Math.round(accuracy*.45+coverage*.3+recentRate*.25):0;
   const days=new Set(history.map(r=>String(r.created_at).slice(0,10)));
-  return {history,topics,weak,unseen,accuracy,coverage,recentRate,readiness,activeDays:days.size};
+  return {history,topics,weak,unseen,accuracy,coverage,recentRate,readiness,activeDays:days.size,uniqueQuestions:Object.keys(byQuestion).length};
 }
 function showAnalysis(){
   const a=analysisData(),box=document.getElementById('analysisContent');
@@ -506,7 +505,11 @@ function showAnalysis(){
     box.innerHTML=loginNote+'<div class="plan"><b>還沒有足夠資料可以分析。</b><br>先練一輪順序或隨機題目，我就能找出你最常錯的題目與主題。</div><div class="actions"><button class="btn" onclick="startMode(\'sequence\')">開始順序練習</button>'+(currentUser?'':'<button class="btn secondary" onclick="showAuth(\'login\')">登入同步</button>')+'</div>';
     show('analysis');return;
   }
-  const weakestTopic=a.topics[0];
+  if(a.uniqueQuestions<20){
+    box.innerHTML=loginNote+`<div class="plan"><b>資料還不夠，先不要看準備度。</b><br>目前練過 ${a.uniqueQuestions} 題，至少完成 20 題不同題目後，再看考試準備度與弱點分析會比較準。</div><div class="actions"><button class="btn" onclick="startMode('sequence')">開始順序練習</button><button class="btn secondary" onclick="startMode('random')">隨機練習</button></div>`;
+    show('analysis');return;
+  }
+  const weakestTopic=a.topics.find(t=>t.rate<100);
   box.innerHTML=loginNote+`
     <div class="analysis-grid">
       <div class="stat"><b>${a.readiness}%</b><span>考試準備度</span></div>
@@ -514,7 +517,7 @@ function showAnalysis(){
       <div class="stat"><b>${a.coverage}%</b><span>題庫覆蓋率</span></div>
       <div class="stat"><b>${a.activeDays}</b><span>練習天數</span></div>
     </div>
-    <div class="plan"><b>建議下一步：</b>${weakestTopic?`先加強「${esc(weakestTopic.topic)}」，目前答對率 ${weakestTopic.rate}%。`:''}${a.unseen.length?`還有 ${a.unseen.length} 題沒練過，建議把覆蓋率先拉高。`:'69 題都已經練過了，現在重點是把反覆答錯的題目練到穩定。'}<div class="actions"><button class="btn" onclick="startCustom(recommendedIds,'weak')">開始弱點加強（${recommendedIds.length} 題）</button><button class="btn secondary" onclick="exportReport()">下載學習報告</button></div></div>
+    <div class="plan"><b>建議下一步：</b>${weakestTopic?`先加強「${esc(weakestTopic.topic)}」，目前答對率 ${weakestTopic.rate}%。`:'目前沒有明顯弱主題，繼續用隨機模式驗收。'}${a.unseen.length?`還有 ${a.unseen.length} 題沒練過，建議把覆蓋率先拉高。`:'69 題都已經練過了，現在重點是把反覆答錯的題目練到穩定。'}<div class="actions"><button class="btn" onclick="startCustom(recommendedIds,'weak')">開始弱點加強（${recommendedIds.length} 題）</button><button class="btn secondary" onclick="exportReport()">下載學習報告</button></div></div>
     <div class="analysis-section"><h3>各主題答對率</h3>${a.topics.map(t=>`<div class="topic-row"><strong>${esc(t.topic)}</strong><div class="meter"><i style="width:${t.rate}%"></i></div><span>${t.rate}%</span><span class="muted" style="grid-column:1/4;font-size:13px">作答 ${t.attempts} 次 · 已練 ${t.coverage} 題</span></div>`).join('')}</div>
     <div class="analysis-section"><h3>最需要加強的題目</h3>${a.weak.length?a.weak.slice(0,10).map(q=>`<div class="weak-item"><div><span class="badge">第 ${q.id} 題 · ${esc(q.topic)}</span><p>${esc(byId[q.id].question)}</p><p>答錯 ${q.wrong} 次 · 作答 ${q.attempts} 次 · 答對率 ${q.rate}%${q.lastCorrect?' · 最近一次已答對':' · 最近一次答錯'}</p></div><button class="btn secondary" onclick="startCustom([${q.id}],'weak')">只練這題</button></div>`).join(''):'<p class="muted">目前沒有明顯弱點題，繼續用隨機模式驗收。</p>'}</div>`;
   show('analysis');
