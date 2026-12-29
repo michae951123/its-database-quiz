@@ -94,7 +94,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:26px;font
     <div class="options" id="options"></div>
     <div class="eliminate-hint">點選項右邊的 ✕ 可以先劃掉不要的選項，再點一次就還原。</div>
     <div id="feedback" aria-live="polite"></div>
-    <div class="keyboard-hint"><span>電腦快捷鍵</span><kbd>↑</kbd><kbd>↓</kbd><span>移動選項</span><kbd>Space</kbd><span>選取</span><kbd>Enter</kbd><span>直接送出 / 下一題</span><kbd>←</kbd><kbd>→</kbd><span>切換題目</span><kbd>A</kbd>–<kbd>D</kbd><span>快速選答案</span><kbd>X</kbd><span>刪除 / 還原選項</span></div>
+    <div class="keyboard-hint"><span>電腦快捷鍵</span><kbd>↑</kbd><kbd>↓</kbd><span>移動選項</span><kbd>Space</kbd><span>選取</span><kbd>Enter</kbd><span>直接送出 / 下一題</span><kbd>←</kbd><kbd>→</kbd><span>切換題目</span><kbd>A</kbd>–<kbd id="lastLetterHint">D</kbd><span>快速選答案</span><kbd>X</kbd><span>刪除 / 還原選項</span></div>
     <div class="nav">
       <button class="btn secondary" onclick="goHome()">回首頁</button>
       <div class="right">
@@ -245,6 +245,7 @@ function renderQuestion(){
   document.getElementById('progressText').textContent=`${s.index+1} / ${s.ids.length}`;
   document.getElementById('progressBar').style.width=((s.index+1)/s.ids.length*100)+'%';
   document.getElementById('questionText').textContent=q.question;
+  document.getElementById('lastLetterHint').textContent=String.fromCharCode(64+q.options.length);
   document.getElementById('prevBtn').disabled=s.index===0;
   renderOptions();renderFeedback();renderGrid();
 }
