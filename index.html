@@ -43,7 +43,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:26px;font
       <button class="theme-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="切換深色或淺色模式">深色模式</button>
       <div class="eyebrow">ITS DATABASE</div>
       <h1>資料庫證照練習</h1>
-      <p>69 題完整題庫，附答案解析。考試日期：2026 年 12 月 28 日（星期一）<span id="countdown"></span>。登入後進度與錯題會同步到雲端，手機和電腦都能接著練。</p>
+      <p>69 題完整題庫，附答案解析，本梯次考試已結束，題庫仍可複習。登入後進度與錯題會同步到雲端，手機和電腦都能接著練。</p>
       <div class="hero-tags"><span>手機 / 電腦都能練</span><span>選項隨機排列</span><span>方向鍵快速作答</span><span>錯題自動整理</span><span>雲端同步</span><span>弱點分析</span></div>
     </div>
     <div class="accountbar">
@@ -173,8 +173,6 @@ function renderStats(){
   if(state.session&&!state.session.completed){c.classList.remove('hidden');c.textContent=`繼續上一輪（${modeName(state.session.mode)}，已答 ${Object.keys(state.session.answers).length}/${state.session.ids.length}）`}else c.classList.add('hidden');
   const r=document.getElementById('replayBtn');
   if(r){if(state.session&&state.session.completed&&state.session.ids.length){r.classList.remove('hidden');r.textContent=`重練上一輪（${modeName(state.session.mode)}，${state.session.ids.length} 題）`}else r.classList.add('hidden')}
-  const days=Math.ceil((new Date('2026-12-28T00:00:00+08:00')-new Date())/86400000);
-  document.getElementById('countdown').textContent=days>0?`，還有 ${days} 天`:days===0?'，就是今天':'';
 }
 function modeName(m){return{sequence:'順序練習',random:'隨機練習',wrong:'錯題複習',weak:'弱點加強',range:'自訂範圍'}[m]||m}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
